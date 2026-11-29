@@ -1,0 +1,135 @@
+<p align="center">
+  <img src="assets/perfbee-logo.png" alt="PerfBee" width="96" height="96">
+</p>
+
+# PerfBee MCP server
+
+[![PerfBee MCP connector](https://glama.ai/mcp/connectors/com.perfbee/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.perfbee/mcp)
+
+Ask your AI assistant to crawl your site and explain what is broken. The PerfBee MCP server gives Claude, ChatGPT,
+Claude Code and Cursor the crawls of the sites in your [PerfBee](https://perfbee.com) account: broken links, SEO and
+AI readiness issues, each with the HTML element it sits in and a short fix.
+
+| | |
+|---|---|
+| Server URL | `https://dashboard.perfbee.com/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth (Claude, Claude Code, ChatGPT) or a PerfBee API key |
+| Registry name | `com.perfbee/mcp` ([official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.perfbee/mcp)) |
+
+PerfBee runs the server for you. You add its URL to your AI app and sign in; you never run a server yourself. This
+repository holds the documentation and the client configuration, not server code.
+
+You need a PerfBee account, and a free one works:
+[create one](https://dashboard.perfbee.com/login?from=github&mode=signup&utm_source=github&utm_medium=readme).
+
+Crawls use your PerfBee credits; reading results is free.
+
+## Connect
+
+### Claude
+
+PerfBee is in Claude's connector directory.
+
+1. In Claude, open **Customize > Connectors** and choose **+** next to Connectors.
+2. Find **PerfBee** in the list and choose **Connect**.
+3. Sign in to PerfBee and choose **Allow**.
+
+On the PerfBee page you also decide whether Claude may start crawls. Without that, it can only read your sites and
+reports. On a Claude Team or Enterprise plan, an owner of your Claude organization adds PerfBee first, under
+**Organization settings > Connectors**.
+
+### ChatGPT
+
+PerfBee is in ChatGPT's plugin directory.
+
+1. In ChatGPT, open **Plugins** in the sidebar and search for **PerfBee**.
+2. Open PerfBee and choose **Install plugin**. If ChatGPT shows **Connect**, choose it.
+3. Sign in to PerfBee and choose **Allow**.
+
+In a chat, type `@` and choose PerfBee. In a ChatGPT workspace, an admin installs PerfBee first, under
+**Workspace settings > Plugins**.
+
+### Claude Code
+
+Add the server, then run `/mcp` in Claude Code and choose PerfBee to sign in:
+
+```shell
+claude mcp add --transport http perfbee https://dashboard.perfbee.com/mcp
+```
+
+### Cursor and other clients
+
+Clients that cannot sign in with OAuth, such as Cursor, use an API key. Create one in the PerfBee dashboard under
+**Settings > API keys**. It is shown once. Keep it in an environment variable, not in a file you commit.
+
+Cursor (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "perfbee": {
+      "url": "https://dashboard.perfbee.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:PERFBEE_API_KEY}" }
+    }
+  }
+}
+```
+
+Claude Code with an API key:
+
+```shell
+claude mcp add --transport http perfbee https://dashboard.perfbee.com/mcp \
+  --header "Authorization: Bearer ${PERFBEE_API_KEY}"
+```
+
+Other MCP clients connect to the same URL over Streamable HTTP, with the header `Authorization: Bearer` followed by
+the key.
+
+## Tools
+
+| Tool | What it does | Credits |
+|---|---|---|
+| `list_sites` | Your sites in My Sites, each with its latest crawl and schedule, and the credits left this month. | No |
+| `start_crawl` | Starts a crawl of a site: a full crawl of up to 100 pages unless the app asks for another size, at most 500. A site that is not in My Sites yet is added first. Returns at once. | Yes, per page checked |
+| `get_scan_status` | The progress or result of a crawl: pages and links checked, broken and not-checked counts, credits charged. | No |
+| `get_scan_issues` | Broken links and resources with the page and HTML element they sit in, page SEO issues and AI readiness issues, each with a short fix. | No |
+| `get_ai_readiness` | The AI Readiness report of a full crawl: which AI crawlers robots.txt lets in, and the page issues that make pages hard for AI search engines to read. | No |
+| `get_fixes` | What to fix first on a site: each issue grouped by page template, so one template change fixes every page built from it, with why it ranks there and how to fix it. | No |
+| `get_fix_pages` | Where one fix goes: the pages, the HTML element to change and what each page has there today. | No |
+| `check_fix` | Reads the pages of one fix again after you change the code, to see whether it is fixed. Returns at once. | Yes, per page checked |
+| `find_pages` | Searches the page list of your latest crawls by status, issue, folder or text in the URL, or shows the pages that link to one URL. | No |
+| `recheck_url` | Checks one URL of your site now: status code, redirects, title, description, H1 and canonical, and whether it still links to a URL. Saves nothing. | No |
+| `compare_crawls` | What changed since the previous crawl of the site: new and fixed broken links, and after a detailed crawl, new, gone and changed pages. | No |
+
+A crawl started by an AI app is an ordinary PerfBee crawl. It shows in your dashboard with its full report, and it is
+charged the way a crawl you start yourself is. Pages a site refuses are counted as not checked and are not charged.
+
+In a coding agent, PerfBee can find a fix, show the element to change and check it after you deploy. Ask: *"Get the open fixes for your-site.com from PerfBee,
+find each one in this code and fix it. After I deploy, run check_fix."*
+
+## Limits
+
+- At most 500 pages per crawl. Larger crawls run from the dashboard.
+- 10 crawls a day per connected app or API key, 20 a day per workspace, and 2 running at the same time.
+- 60 tool calls a minute per connected app or API key.
+- `recheck_url` checks at most 10 URLs a minute and 200 a day per workspace.
+- A crawl needs enough credits for all the pages it may check before it starts.
+
+## Your data
+
+- An app you connect acts for your workspace with your role. If you are a viewer, it can only read.
+- The results of the tools you call go to the AI app and its provider, under your own agreement with them.
+- PerfBee stores a hash of each API key and sign-in token, never the key itself. For each call it logs the time, the
+  tool and whether it worked, not the conversation.
+- Disconnecting an app or revoking a key in **Settings > API keys** stops it at once.
+
+Details: [perfbee.com/mcp](https://perfbee.com/mcp), [Privacy Policy](https://perfbee.com/privacy-policy) and
+[Terms of Service](https://perfbee.com/terms-of-service).
+
+## Support
+
+Questions about the MCP server: support@perfbee.com.
+
+The documentation and configuration in this repository are under the MIT License. The PerfBee service itself is
+governed by its Terms of Service.

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.perfbee/mcp",
+  "title": "PerfBee",
+  "description": "Crawl your sites and read broken links, SEO and AI readiness issues with their HTML element.",
+  "version": "1.1.0",
+  "websiteUrl": "https://perfbee.com/mcp",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://dashboard.perfbee.com/mcp" }
+  ]
+}
