@@ -23,7 +23,7 @@ repository holds the documentation and the client configuration, not server code
 You need a PerfBee account, and a free one works:
 [create one](https://dashboard.perfbee.com/login?from=github&mode=signup&utm_source=github&utm_medium=readme).
 
-Crawls use your PerfBee credits; reading results is free.
+Crawls, speed tests and Critical CSS use your PerfBee credits; reading results is free.
 
 ## Connect
 
@@ -101,6 +101,9 @@ the key.
 | `find_pages` | Searches the page list of your latest crawls by status, issue, folder or text in the URL, or shows the pages that link to one URL. | No |
 | `recheck_url` | Checks one URL of your site now: status code, redirects, title, description, H1 and canonical, and whether it still links to a URL. Saves nothing. | No |
 | `compare_crawls` | What changed since the previous crawl of the site: new and fixed broken links, and after a detailed crawl, new, gone and changed pages. | No |
+| `test_page_speed` | Runs Google PageSpeed Insights on one page, mobile and desktop: the score, LCP, CLS and TBT, real-user Core Web Vitals when Chrome has them, the LCP element and the audits that cost the most. A test from the last 30 minutes is read again free. | Yes, per page checked |
+| `get_redirect_map` | The pages that answer 404 or 410 in your latest crawls, most linked first, each with a suggested new URL, and the broken URLs that come from link code. Returns the redirects you approved in PerfBee as an Apache, Nginx, Cloudflare or Shopify rule file. | No |
+| `get_critical_css` | Extracts the CSS the first screen of one page needs on mobile and desktop, merged, to inline in the head. One from the last 24 hours is read again free. | Yes, per page checked |
 
 A crawl started by an AI app is an ordinary PerfBee crawl. It shows in your dashboard with its full report, and it is
 charged the way a crawl you start yourself is. Pages a site refuses are counted as not checked and are not charged.
