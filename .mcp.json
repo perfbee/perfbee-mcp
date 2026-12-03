@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "perfbee": {
+      "type": "http",
+      "url": "https://dashboard.perfbee.com/mcp"
+    }
+  }
+}

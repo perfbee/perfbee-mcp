@@ -1,0 +1,30 @@
+{
+  "name": "perfbee",
+  "displayName": "PerfBee",
+  "version": "1.0.0",
+  "description": "Run an SEO audit from your AI assistant. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change and checks each fix on the live site. A free PerfBee account works; crawls use its credits.",
+  "author": {
+    "name": "PerfBee",
+    "email": "support@perfbee.com",
+    "url": "https://perfbee.com"
+  },
+  "homepage": "https://perfbee.com/mcp",
+  "repository": "https://github.com/perfbee/perfbee-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "seo-audit",
+    "technical-seo",
+    "broken-links",
+    "redirects",
+    "site-crawler",
+    "ai-search",
+    "page-speed",
+    "mcp"
+  ],
+  "icon": "./assets/perfbee-logo.png",
+  "documentationUrl": "https://perfbee.com/mcp",
+  "supportUrl": "https://perfbee.com/contact",
+  "privacyPolicyUrl": "https://perfbee.com/privacy-policy",
+  "termsOfServiceUrl": "https://perfbee.com/terms-of-service"
+}

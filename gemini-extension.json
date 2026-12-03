@@ -1,0 +1,22 @@
+{
+  "name": "perfbee",
+  "version": "1.0.0",
+  "description": "Run an SEO audit from Gemini CLI. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change and checks each fix on the live site. A free PerfBee account works; crawls use its credits.",
+  "settings": [
+    {
+      "name": "PerfBee API key",
+      "description": "Create a key in the PerfBee dashboard under Settings > API keys. A free account works.",
+      "envVar": "PERFBEE_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "perfbee": {
+      "type": "http",
+      "url": "https://dashboard.perfbee.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PERFBEE_API_KEY}"
+      }
+    }
+  }
+}
