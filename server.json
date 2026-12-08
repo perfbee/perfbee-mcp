@@ -3,8 +3,12 @@
   "name": "com.perfbee/mcp",
   "description": "Crawl sites for broken links, SEO and AI readiness issues with their HTML element; test page speed.",
   "title": "PerfBee",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://perfbee.com/mcp",
+  "repository": {
+    "url": "https://github.com/perfbee/perfbee-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
