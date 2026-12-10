@@ -1,6 +1,6 @@
 {
   "name": "perfbee",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Run an SEO audit from Gemini CLI. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change and checks each fix on the live site. A free PerfBee account works; crawls use its credits.",
   "settings": [
     {
