@@ -10,9 +10,8 @@ made in the code, by you and the user. This skill takes one fix from the list to
 
 ## Before you start
 
-The PerfBee tools must be connected. In Claude Code, run `/mcp`, choose PerfBee and sign in; other clients add the
-server `https://dashboard.perfbee.com/mcp` as the README of this repository shows. A free PerfBee account works:
-https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=fix-recheck
+The PerfBee tools must be connected and signed in to a PerfBee account; a free one works. If they are not,
+tell the user to connect PerfBee in their client, then stop: nothing below works without them.
 
 The site needs a completed crawl. If it has none, run the `perfbee-seo-audit` skill first.
 

@@ -13,9 +13,8 @@ the user decides which pages belong in search.
 
 ## Before you start
 
-The PerfBee tools must be connected. In Claude Code, run `/mcp`, choose PerfBee and sign in; other clients add the
-server `https://dashboard.perfbee.com/mcp` as the README of this repository shows. A free PerfBee account works:
-https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=indexing
+The PerfBee tools must be connected and signed in to a PerfBee account; a free one works. If they are not,
+tell the user to connect PerfBee in their client, then stop: nothing below works without them.
 
 The site needs a completed full crawl. If it has none, run the `perfbee-seo-audit` skill first.
 
@@ -74,7 +73,7 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
 6. **Check the live pages.** When the user says the change is live, call `recheck_url` on two or three pages. It
    returns the status code, the redirect chain, `meta_robots`, `canonical_url` and whether the page is `indexable`.
    `indexable` reads the robots meta tag only, not the `X-Robots-Tag` header: to confirm a header change, ask the user
-   for the response headers (`curl -I` or the browser's network panel). A URL robots.txt keeps PerfBee out of comes
+   for the response headers (the browser's network panel shows them). A URL robots.txt keeps PerfBee out of comes
    back with that reason, not a page.
 7. **Check the whole fix.** Ask before you call `check_fix`: it spends credits. It refuses, with its reason, the fixes
    a check of their pages cannot decide, and the next crawl decides them: those that compare pages across the site

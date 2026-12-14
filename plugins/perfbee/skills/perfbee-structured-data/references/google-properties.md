@@ -17,14 +17,14 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `review`: `Review`; required `author`, `reviewRating`; recommended `datePublished`
 - Inside `review > author`: `Person` or `Organization`; required `name`
 - Inside `review > reviewRating`: `Rating`; required `ratingValue`; recommended `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- Google's page: Search Central, Product snippet
 
 ### Product variants
 
 - Types: `ProductGroup`
 - Required: `name`
 - Recommended: `aggregateRating`, `brand`, `description`, `hasVariant`, `productGroupID`, `review`, `url`, `variesBy`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/product-variants
+- Google's page: Search Central, Product variants
 
 ### Article
 
@@ -34,21 +34,21 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `author`: `Person` or `Organization`; recommended `name`, `url`
 - Inside `speakable`: `SpeakableSpecification`; one of `cssSelector` / `xPath` / `xpath`
 - Inside `hasPart`: `WebPageElement`; recommended `isAccessibleForFree`, `cssSelector`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/article
+- Google's page: Search Central, Article
 
 ### Breadcrumb
 
 - Types: `BreadcrumbList`
 - Required: `itemListElement`
 - Inside `itemListElement`: `ListItem`; required `position`; one of `name` / `item`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+- Google's page: Search Central, Breadcrumb
 
 ### Organization
 
 - Types: `Organization` and its subtypes
 - Required: none
 - Recommended: `name`, `url`, `logo`, `sameAs`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/organization
+- Google's page: Search Central, Organization
 
 ### Local business
 
@@ -58,7 +58,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Recommended on `FoodEstablishment`: `menu`, `servesCuisine`
 - Inside `geo`: `GeoCoordinates`; recommended `latitude`, `longitude`
 - Inside `aggregateRating`: `AggregateRating`; required `ratingValue`; one of `ratingCount` / `reviewCount`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- Google's page: Search Central, Local business
 
 ### Event
 
@@ -69,7 +69,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `performer`: `Person` or `PerformingGroup`; recommended `name`
 - Inside `location`: `Place`; required `address`; recommended `name`
 - Inside `offers`: `Offer`; recommended `availability`, `price`, `priceCurrency`, `url`, `validFrom`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/event
+- Google's page: Search Central, Event
 
 ### Recipe
 
@@ -77,14 +77,14 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: `image`, `name`
 - Recommended: `aggregateRating`, `author`, `cookTime`, `datePublished`, `description`, `keywords`, `nutrition`, `prepTime`, `recipeCategory`, `recipeCuisine`, `recipeIngredient`, `recipeInstructions`, `recipeYield`, `totalTime`, `video`
 - Inside `aggregateRating`: `AggregateRating`; required `ratingValue`; one of `ratingCount` / `reviewCount`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/recipe
+- Google's page: Search Central, Recipe
 
 ### Video
 
 - Types: `VideoObject`
 - Required: `name`, `thumbnailUrl`, `uploadDate`
 - Recommended: `contentUrl`, `description`, `duration`, `embedUrl`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/video
+- Google's page: Search Central, Video
 
 ### Job posting
 
@@ -94,7 +94,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `hiringOrganization`: `Organization`; required `name`
 - Inside `jobLocation`: `Place`; required `address`
 - Inside `jobLocation > address`: `PostalAddress`; required `addressCountry`; recommended `addressLocality`, `addressRegion`, `postalCode`, `streetAddress`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+- Google's page: Search Central, Job posting
 
 ### Review snippet
 
@@ -104,21 +104,21 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `hasPart`: `WebPageElement`; recommended `isAccessibleForFree`, `cssSelector`
 - Inside `author`: `Person` or `Organization`; required `name`
 - Inside `reviewRating`: `Rating`; required `ratingValue`; recommended `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- Google's page: Search Central, Review snippet
 
 ### Person
 
 - Types: `Person`
 - Required: none
 - Recommended: `name`, `url`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/article
+- Google's page: Search Central, Article
 
 ### Website name
 
 - Types: `WebSite`
 - Required: `name`, `url`
 - Recommended: `alternateName`
-- Google's page: https://developers.google.com/search/docs/appearance/site-names
+- Google's page: Search Central, Website name
 
 ### Software app
 
@@ -130,14 +130,14 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `review`: `Review`; required `author`, `reviewRating`; recommended `datePublished`
 - Inside `review > author`: `Person` or `Organization`; required `name`
 - Inside `review > reviewRating`: `Rating`; required `ratingValue`; recommended `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/software-app
+- Google's page: Search Central, Software app
 
 ### Dataset (Dataset Search only, not Google Search)
 
 - Types: `Dataset`
 - Required: none
 - Recommended: `name`, `description`, `creator`, `distribution`, `identifier`, `keywords`, `license`, `spatialCoverage`, `temporalCoverage`, `url`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/dataset
+- Google's page: Search Central, Dataset
 
 ### Q&A page
 
@@ -147,14 +147,14 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `mainEntity > comment`: `Comment`; required `text`; recommended `author`, `datePublished`
 - Inside `mainEntity > acceptedAnswer`: `Answer`; required `text`; recommended `author`, `datePublished`, `upvoteCount`, `url`
 - Inside `mainEntity > suggestedAnswer`: `Answer`; required `text`; recommended `author`, `datePublished`, `upvoteCount`, `url`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/qapage
+- Google's page: Search Central, Q&A page
 
 ### Carousel
 
 - Types: `ItemList`
 - Required: `itemListElement`
 - Inside `itemListElement`: `ListItem`; required `position`; one of `url` / `item`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/carousel
+- Google's page: Search Central, Carousel
 
 ### Course list
 
@@ -162,7 +162,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: `name`, `description`
 - Recommended: `provider`
 - Inside `hasPart`: `WebPageElement`; recommended `isAccessibleForFree`, `cssSelector`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/course
+- Google's page: Search Central, Course
 
 ### Discussion forum
 
@@ -173,7 +173,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `comment`: `Comment`; required `author`, `datePublished`; one of `text` / `image` / `video`; recommended `comment`, `commentCount`, `dateModified`, `interactionStatistic`, `url`
 - Inside `comment > author`: `Person` or `Organization`; required `name`; recommended `url`
 - Inside `interactionStatistic`: `InteractionCounter`; required `interactionType`, `userInteractionCount`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/discussion-forum
+- Google's page: Search Central, Discussion forum
 
 ### Education Q&A
 
@@ -183,14 +183,14 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `hasPart`: `Question`; required `acceptedAnswer`, `eduQuestionType`, `text`
 - Inside `hasPart > acceptedAnswer`: `Answer`; required `text`
 - Inside `educationalAlignment`: `AlignmentObject`; recommended `alignmentType`, `targetName`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/education-qa
+- Google's page: Search Central, Education Q&A
 
 ### Employer aggregate rating
 
 - Types: `EmployerAggregateRating`
 - Required: `itemReviewed`, `ratingValue`; one of `ratingCount` / `reviewCount`
 - Recommended: `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/employer-rating
+- Google's page: Search Central, Employer aggregate rating
 
 ### Image metadata
 
@@ -198,7 +198,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: none; one of `contentUrl` / `url`
 - Recommended: `acquireLicensePage`, `copyrightNotice`, `creator`, `creditText`, `license`
 - Judged only when the node carries: `acquireLicensePage`, `copyrightNotice`, `creator`, `creditText`, `license`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
+- Google's page: Search Central, Image license metadata
 
 ### Math solver
 
@@ -206,7 +206,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: `potentialAction`, `url`, `usageInfo`
 - Recommended: `assesses`, `inLanguage`
 - Inside `potentialAction`: `SolveMathAction`; required `mathExpression-input`, `target`; recommended `eduQuestionType`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/math-solvers
+- Google's page: Search Central, Math solver
 
 ### Movie
 
@@ -217,7 +217,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `review`: `Review`; required `author`, `reviewRating`; recommended `datePublished`
 - Inside `review > author`: `Person` or `Organization`; required `name`
 - Inside `review > reviewRating`: `Rating`; required `ratingValue`; recommended `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/movie
+- Google's page: Search Central, Movie
 
 ### Profile page
 
@@ -225,13 +225,13 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: `mainEntity`
 - Recommended: `dateCreated`, `dateModified`
 - Inside `mainEntity`: `Person` or `Organization`; one of `name` / `alternateName`; recommended `alternateName`, `description`, `identifier`, `image`, `sameAs`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- Google's page: Search Central, Profile page
 
 ### Speakable
 
 - Types: `SpeakableSpecification`
 - Required: none; one of `cssSelector` / `xPath` / `xpath`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/speakable
+- Google's page: Search Central, Speakable
 
 ### Subscription and paywalled content
 
@@ -239,7 +239,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Required: `isAccessibleForFree`
 - Judged only when the node carries: `isAccessibleForFree`
 - Inside `hasPart`: `WebPageElement`; recommended `isAccessibleForFree`, `cssSelector`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/paywalled-content
+- Google's page: Search Central, Paywalled content
 
 ### Vacation rental
 
@@ -254,7 +254,7 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 - Inside `review`: `Review`; required `author`, `datePublished`, `reviewRating`
 - Inside `review > author`: `Person` or `Organization`; required `name`
 - Inside `review > reviewRating`: `Rating`; required `ratingValue`; recommended `bestRating`, `worstRating`
-- Google's page: https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
+- Google's page: Search Central, Vacation rental
 
 ## Features Google ended
 

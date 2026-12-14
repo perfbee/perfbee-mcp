@@ -10,12 +10,9 @@ audit through the PerfBee MCP server and reports it in the order the work should
 
 ## Before you start
 
-The PerfBee tools (`list_sites`, `start_crawl`, `get_fixes` and the others) must be connected. If they are not:
-
-- In Claude Code, run `/mcp`, choose PerfBee and sign in.
-- In any other client, add the server `https://dashboard.perfbee.com/mcp` as the README of this repository shows.
-- The user needs a PerfBee account, and a free one works:
-  https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=seo-audit
+The PerfBee tools (`list_sites`, `start_crawl`, `get_fixes` and the others) must be connected and signed in to a
+PerfBee account; a free one works. If they are not, tell the user to connect PerfBee in their client, then stop:
+nothing below works without them.
 
 Two rules hold for every step:
 

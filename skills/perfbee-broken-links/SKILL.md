@@ -10,9 +10,8 @@ tells the two cases apart and names the element each broken link sits in. This s
 
 ## Before you start
 
-The PerfBee tools must be connected. In Claude Code, run `/mcp`, choose PerfBee and sign in; other clients add the
-server `https://dashboard.perfbee.com/mcp` as the README of this repository shows. A free PerfBee account works:
-https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=broken-links
+The PerfBee tools must be connected and signed in to a PerfBee account; a free one works. If they are not,
+tell the user to connect PerfBee in their client, then stop: nothing below works without them.
 
 - **Credits.** Starting a crawl spends the user's PerfBee credits for the pages it checks. Every reading tool in
   this skill spends none. Get a yes before you start a crawl, unless the user already asked for one.

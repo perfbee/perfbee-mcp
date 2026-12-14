@@ -12,9 +12,8 @@ again.
 
 ## Before you start
 
-The PerfBee tools must be connected. In Claude Code, run `/mcp`, choose PerfBee and sign in; other clients add the
-server `https://dashboard.perfbee.com/mcp` as the README of this repository shows. A free PerfBee account works:
-https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=page-speed
+The PerfBee tools must be connected and signed in to a PerfBee account; a free one works. If they are not,
+tell the user to connect PerfBee in their client, then stop: nothing below works without them.
 
 - **Credits.** `test_page_speed` spends credits for each test it runs, `get_critical_css` for each extraction,
   `check_fix` for the pages it reads. Reading the same test again within 30 minutes, or the same Critical CSS within

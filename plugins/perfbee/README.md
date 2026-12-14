@@ -7,7 +7,7 @@ platform; in Claude Code, they make it in the code.
 
 ## What it adds
 
-- The PerfBee connector, a remote MCP server at `https://dashboard.perfbee.com/mcp`. You sign in with your PerfBee account
+- The PerfBee connector, a remote MCP server that the plugin sets up for you. You sign in with your PerfBee account
   the first time a tool runs. A free PerfBee account works, and crawls use its credits.
 - `perfbee-seo-audit`: crawls a site and reports what to fix first, by page template.
 - `perfbee-fix-recheck`: takes one fix to the file that renders it, then checks the live pages after you deploy.
@@ -22,13 +22,6 @@ platform; in Claude Code, they make it in the code.
 - `perfbee-page-speed`: runs PageSpeed Insights on one page per template and turns the costliest audits into changes.
 - `perfbee-site-migration`: plans the redirects of a relaunch or a new domain, checks the staging copy and confirms
   the launch.
-
-## Install in Claude Code
-
-```shell
-claude plugin marketplace add perfbee/perfbee-mcp
-claude plugin install perfbee@perfbee
-```
 
 ## Data
 

@@ -8,7 +8,7 @@ header; check both before you say it is gone.
 
 | Framework | Noindex | Canonical |
 |---|---|---|
-| Next.js, App Router | `metadata.robots = { index: false }` or `generateMetadata` | `metadata.alternates.canonical`, resolved against `metadataBase` |
+| Next.js, App Router | `robots: { index: false }` in the `metadata` export, or `generateMetadata` | `canonical` inside `alternates` in the `metadata` export, resolved against `metadataBase` |
 | Next.js, Pages Router | `<meta name="robots" content="noindex">` in `next/head` | `<link rel="canonical">` in `next/head` |
 | Nuxt 3 | `useSeoMeta({ robots: 'noindex' })` | `useHead({ link: [{ rel: 'canonical', href }] })` |
 | SvelteKit, Astro, Remix | The robots meta tag and the canonical link in the page head (`<svelte:head>`, the layout, the `meta` and `links` exports) | |
@@ -31,7 +31,7 @@ header; check both before you say it is gone.
 | WordPress with Yoast SEO | Each post: the Yoast box, Advanced, "Allow search engines to show this content in search results?". A whole type: Yoast SEO, Settings, Content types. | Each post: the Yoast box, Advanced, "Canonical URL" |
 | WordPress with Rank Math | Each post: the Rank Math box, Advanced, Robots Meta. A whole type: Titles & Meta. | Each post: the Rank Math box, Advanced, "Canonical URL" |
 | WordPress | Settings, Reading, "Discourage search engines from indexing this site" noindexes the WHOLE site: check it after a launch | |
-| Shopify | The `seo.hidden` metafield (value 1) hides a product, collection, page or post from search engines and the sitemap | The theme prints `{{ canonical_url }}` in `layout/theme.liquid`; Shopify writes it |
+| Shopify | The `hidden` metafield in the `seo` namespace (value 1) hides a product, collection, page or post from search engines and the sitemap | The theme prints `{{ canonical_url }}` in `layout/theme.liquid`; Shopify writes it |
 | Webflow | Page settings, the "Sitemap indexing" switch; the site's robots.txt in the SEO settings | Page settings, SEO settings, canonical tag |
 | Wix, Squarespace | Each page's SEO settings: "Let search engines index this page" or "Hide page from search results" | Written by the platform |
 

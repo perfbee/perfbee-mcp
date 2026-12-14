@@ -11,16 +11,16 @@ it. In a single-page app, render the head on the server or prerender the pages.
 
 | Framework | Title and description | Notes |
 |---|---|---|
-| Next.js, App Router | `export const metadata = { title, description }` or `export async function generateMetadata({ params })` in `page.tsx` or `layout.tsx` | A `title.template` such as `'%s \| Brand'` in the root layout adds the brand to every child title. The H1 is in the page's JSX. |
+| Next.js, App Router | `export const metadata = { title, description }` or `export async function generateMetadata({ params })` in `page.tsx` or `layout.tsx` | A `template` in the `title` metadata, such as `'%s \| Brand'` in the root layout adds the brand to every child title. The H1 is in the page's JSX. |
 | Next.js, Pages Router | `<Head>` from `next/head` in the page or a shared SEO component | Do not put `<title>` in `_document`: Next.js warns against it, and it repeats on every page. |
-| Nuxt 3 | `useSeoMeta({ title, description })` or `useHead()` in the page; `titleTemplate` in `app.vue` or `nuxt.config` (`app.head`) | |
+| Nuxt 3 | `useSeoMeta({ title, description })` or `useHead()` in the page; `titleTemplate` in the root app component or in the Nuxt config's `head` setting | |
 | Astro | `<title>` and `<meta name="description">` in the layout's `<head>`, filled from the props each page passes | |
 | SvelteKit | `<svelte:head>` in `+page.svelte`, often fed by the page's `load` function | |
 | Remix, React Router 7 | `export const meta = () => [{ title }, { name: "description", content }]` in the route module | |
 | Gatsby | `export const Head = () => <><title>…</title><meta name="description" content="…" /></>` in the page or template | Older sites use `react-helmet`. |
 | Angular | The `title` of a route, or the `Title` and `Meta` services | Without server rendering or prerendering, crawlers that run no JavaScript see no title. |
-| Hugo | `layouts/_default/baseof.html` or a `head` partial: `<title>{{ .Title }} \| {{ site.Title }}</title>`; the description from the page's `description` front matter | |
-| Jekyll | `{% seo %}` of `jekyll-seo-tag` reads `title` and `description` from the front matter and `_config.yml` | |
+| Hugo | `layouts/_default/baseof.html` or a `head` partial: a `<title>` that prints the page title and the site title; the description from the page's `description` front matter | |
+| Jekyll | `{% seo %}` of `jekyll-seo-tag` reads `title` and `description` from the front matter and the site configuration | |
 | Eleventy | The layout in `_includes/`, filled from front matter | |
 | Django | `{% block title %}` in `base.html`, filled in each child template | |
 | Rails | `content_for :title` with `yield(:title)` in the layout, or `set_meta_tags` of the `meta-tags` gem | |

@@ -12,9 +12,8 @@ writes it.
 
 ## Before you start
 
-The PerfBee tools must be connected. In Claude Code, run `/mcp`, choose PerfBee and sign in; other clients add the
-server `https://dashboard.perfbee.com/mcp` as the README of this repository shows. A free PerfBee account works:
-https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=structured-data
+The PerfBee tools must be connected and signed in to a PerfBee account; a free one works. If they are not,
+tell the user to connect PerfBee in their client, then stop: nothing below works without them.
 
 The site needs a completed full crawl. If it has none, run the `perfbee-seo-audit` skill first.
 
@@ -73,12 +72,12 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
    - **One block per kind.** When a theme and a plugin both write Product or Organization, turn one off.
    - **One Organization.** The same `name` and `logo` URL on every page, from one setting.
    - **The live host.** Absolute URLs with the production host, never a staging or local host.
-   - **Valid JSON.** Escape quotes inside text, no trailing commas, full `https://schema.org` type names.
+   - **Valid JSON.** Escape quotes inside text, no trailing commas, exact schema.org type names.
 6. **Put it where it lives.** In a codebase, change the template or the component that writes the block and show the
    diff. On a platform, the markup usually comes from the theme or an SEO plugin or app: name the setting, or give
    the JSON-LD to add to the template and the markup to turn off.
 7. **Check the live pages.** When the user says the change is live, the user's own check is Google's Rich Results
-   Test (https://search.google.com/test/rich-results) on two or three pages. `recheck_url` confirms the pages still
+   Test on two or three pages. `recheck_url` confirms the pages still
    answer 200 with the right canonical; it does not read the markup.
 8. **Check the whole fix.** Ask before you call `check_fix` with the `fix_id`: it spends credits. A fix that compares
    pages across the site (`structured_data_org_differs`) and the shop and page type fixes are refused there: the next
