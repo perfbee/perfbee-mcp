@@ -18,7 +18,7 @@ links, SEO and AI readiness issues, each with the HTML element it sits in and a 
 | Registry name | `com.perfbee/mcp` ([official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.perfbee/mcp)) |
 
 PerfBee runs the server for you. You add its URL to your AI app and sign in; you never run a server yourself. This
-repository holds the documentation, the client configuration and nine [agent skills](#skills), not server code. It
+repository holds the documentation, the client configuration and eight [agent skills](#skills), not server code. It
 is also a Claude Code plugin and a Gemini CLI extension.
 
 You need a PerfBee account, and a free one works:
@@ -53,7 +53,7 @@ In a chat, type `@` and choose PerfBee. In a ChatGPT workspace, an admin install
 
 ### Claude Code
 
-Install the plugin. It adds the PerfBee server and eight of the [skills](#skills):
+Install the plugin. It adds the PerfBee server and the eight [skills](#skills):
 
 ```shell
 claude plugin marketplace add perfbee/perfbee-mcp
@@ -70,7 +70,7 @@ claude mcp add --transport http perfbee https://dashboard.perfbee.com/mcp
 
 ### Gemini CLI
 
-Install the extension. It adds the PerfBee server and all nine [skills](#skills), and it asks for a PerfBee API
+Install the extension. It adds the PerfBee server and the eight [skills](#skills), and it asks for a PerfBee API
 key: create one in the PerfBee dashboard under **Settings > API keys**.
 
 ```shell
@@ -132,8 +132,8 @@ find each one in this code and fix it. After I deploy, run check_fix."*
 
 ## Skills
 
-Nine agent skills are in this repository. The first eight come with the Claude Code plugin; all nine come with the
-Gemini CLI extension. Each one is a set of steps your AI assistant follows with the tools above, so you ask once
+Eight agent skills are in this repository. They come with the Claude Code plugin and with the Gemini CLI extension.
+Each one is a set of steps your AI assistant follows with the tools above, so you ask once
 instead of naming the tools yourself. In a chat app with no code to edit, the skills give you each change and where it
 is made in your platform; in a coding agent, they make it in the code.
 
@@ -147,22 +147,18 @@ is made in your platform; in a coding agent, they make it in the code.
 | `perfbee-structured-data` | "Fix the schema markup errors on your-site.com" | Compares each JSON-LD block with the properties Google documents for its rich result and writes the corrected markup from values the page shows. |
 | `perfbee-page-speed` | "Why is the product page of your-site.com slow?" | Runs PageSpeed Insights on one page per template, reads the real-user Core Web Vitals and the costliest audits, and turns them into changes; can extract Critical CSS. |
 | `perfbee-site-migration` | "We are moving your-site.com to a new platform" | Records the old site, builds the old-to-new redirect sheet, checks the staging copy, spot-checks the redirects on launch day and finds what broke after it. |
-| `perfbee-fix-what-ranks` | "Fix what costs your-site.com traffic first" | Takes each page's estimated Google traffic and rankings from [DataForSEO](https://dataforseo.com), ranks PerfBee's fixes by the traffic of the pages they touch, makes the top fixes in the code on a branch and checks them on the live site. Needs the DataForSEO MCP server as well. |
 
 The skills are plain `SKILL.md` files. Their source is the Claude Code plugin in
 [`plugins/perfbee/skills/`](plugins/perfbee/skills/); [`skills/`](skills/), which the Gemini CLI extension reads, is a
 copy made by `scripts/sync-skills.sh`, and a check on every pull request keeps the two the same.
-`perfbee-fix-what-ranks` needs a DataForSEO account, so it lives only in `skills/` and is not in the plugin. To add the
-skills to another agent that reads that format:
+To add the skills to another agent that reads that format:
 
 ```shell
 npx skills add perfbee/perfbee-mcp
 ```
 
-The skills call the PerfBee tools, so connect the server first, as above. `perfbee-fix-what-ranks` also calls
-DataForSEO: add its server with `claude mcp add --transport http dataforseo https://mcp.dataforseo.com/v3/mcp`
-and sign in with `/mcp`. Its calls are paid from your DataForSEO balance, a few cents a run. A crawl or a fix check
-uses your PerfBee credits, and so do a speed test and a Critical CSS extraction. Unless you asked for it yourself,
+The skills call the PerfBee tools, so connect the server first, as above. A crawl or a fix check uses your PerfBee
+credits, and so do a speed test and a Critical CSS extraction. Unless you asked for it yourself,
 the skills say what it will check and wait for your yes before they start one.
 
 The skills have test cases in [`tests/eval-plugin/evals/`](tests/eval-plugin/evals/): a prompt, PerfBee's answers
@@ -186,8 +182,7 @@ claude plugin eval tests/eval-plugin --scaffold --allow-tools Edit Write --judge
 
 - An app you connect acts for your workspace with your role. If you are a viewer, it can only read.
 - The results of the tools you call go to the AI app and its provider, under your own agreement with them.
-- The skill `perfbee-fix-what-ranks` also sends the domain you give it, your market and single page addresses to
-  DataForSEO, through the DataForSEO server you connect yourself. The other skills use the PerfBee connector only.
+- The skills use the PerfBee connector only.
 - PerfBee stores a hash of each API key and sign-in token, never the key itself. For each call it logs the time, the
   tool and whether it worked, not the conversation.
 - Disconnecting an app or revoking a key in **Settings > API keys** stops it at once.
