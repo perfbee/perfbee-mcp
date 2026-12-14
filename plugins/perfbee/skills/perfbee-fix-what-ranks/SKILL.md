@@ -19,12 +19,9 @@ You need three things:
    account works:
    https://dashboard.perfbee.com/login?mode=signup&utm_source=skill&utm_medium=plugin&utm_campaign=fix-what-ranks
    The site needs a completed crawl. If it has none, run the `perfbee-seo-audit` skill first.
-2. **DataForSEO.** Its MCP server gives you the `api_request` tool. In Claude Code:
-   ```shell
-   claude mcp add --transport http dataforseo https://mcp.dataforseo.com/v3/mcp
-   ```
-   Then run `/mcp`, choose dataforseo and sign in. The local server with an API login and password
-   (https://app.dataforseo.com/api-access) works too: see github.com/dataforseo/mcp-server-typescript.
+2. **DataForSEO.** This plugin declares DataForSEO's MCP server, `https://mcp.dataforseo.com/v3/mcp`, which gives you
+   the `api_request` tool. Run `/mcp`, choose dataforseo and sign in with the user's own DataForSEO account. If the
+   user has no account yet, say so and stop: the skill cannot run without one.
 3. **The site's code.** Run this skill in the git repository that renders the site.
 
 Three rules hold for every step:

@@ -12,8 +12,10 @@ instead of naming tools.
 - `perfbee-fix-recheck`: takes one fix to the file that renders it, then checks the live pages after you deploy.
 - `perfbee-broken-links`: lists broken links with the pages that link to them and returns a rule file of the redirects
   you approved in PerfBee.
-- `perfbee-fix-what-ranks`: ranks the fixes by the Google traffic of the pages they touch. It needs the DataForSEO MCP
-  server as well.
+- The DataForSEO connector, a remote MCP server at `https://mcp.dataforseo.com/v3/mcp`. Only `perfbee-fix-what-ranks`
+  uses it. It stays unused until you sign in with your own DataForSEO account, and its calls are paid from your
+  DataForSEO balance.
+- `perfbee-fix-what-ranks`: ranks the fixes by the Google traffic of the pages they touch, using DataForSEO's estimates.
 
 ## Install in Claude Code
 
@@ -26,9 +28,9 @@ claude plugin install perfbee@perfbee
 
 Only `perfbee-fix-what-ranks` sends data to a service other than PerfBee. It asks you for the domain, then sends that
 domain, the country and language of your market, and the address of a single page when it looks up that page's keywords
-to DataForSEO, through the DataForSEO MCP server that you connect yourself. It uses them to read estimated traffic and
-rankings, and DataForSEO's own terms apply. The calls are paid from your DataForSEO balance, and the skill says what it
-will look up and waits for your yes first. The other three skills use the PerfBee connector only.
+to DataForSEO, through the DataForSEO connector listed above, after you sign in with your own DataForSEO account. It
+uses them to read estimated traffic and rankings, and DataForSEO's own terms apply. The calls are paid from your
+DataForSEO balance, and the skill says what it will look up and waits for your yes first. The other three skills use the PerfBee connector only.
 
 ## More
 
