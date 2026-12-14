@@ -142,8 +142,9 @@ assistant follows with the tools above, so you ask once instead of naming the to
 | `perfbee-broken-links` | "Find the broken links on your-site.com" | Lists broken links and 404 pages with the pages that link to them, tells links to correct from pages to redirect, and returns a rule file of the redirects you approved in PerfBee. |
 | `perfbee-fix-what-ranks` | "Fix what costs your-site.com traffic first" | Takes each page's estimated Google traffic and rankings from [DataForSEO](https://dataforseo.com), ranks PerfBee's fixes by the traffic of the pages they touch, makes the top fixes in the code on a branch and checks them on the live site. Needs the DataForSEO MCP server as well. |
 
-The skills are plain `SKILL.md` files under [`skills/`](skills/). To add them to another agent that reads that
-format:
+The skills are plain `SKILL.md` files under [`skills/`](skills/), which the Gemini CLI extension reads. The Claude Code
+plugin lives in [`plugins/perfbee/`](plugins/perfbee/) with its own copy of the same files; change both together. To add
+them to another agent that reads that format:
 
 ```shell
 npx skills add perfbee/perfbee-mcp
