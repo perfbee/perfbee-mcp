@@ -1,0 +1,3939 @@
+{
+ "tools": [
+  {
+   "name": "list_sites",
+   "title": "List my sites",
+   "description": "Lists the websites in the user's PerfBee account (My Sites) with their latest crawl, any scheduled crawl and the credits left this month.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+   },
+   "annotations": {
+    "title": "List my sites",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "sites": {
+      "items": {
+       "properties": {
+        "site_id": {
+         "title": "Site Id",
+         "type": "integer"
+        },
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "name": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Name"
+        },
+        "host": {
+         "title": "Host",
+         "type": "string"
+        },
+        "crawl_profile": {
+         "title": "Crawl Profile",
+         "type": "string"
+        },
+        "last_crawl": {
+         "anyOf": [
+          {
+           "properties": {
+            "scan_uuid": {
+             "title": "Scan Uuid",
+             "type": "string"
+            },
+            "status": {
+             "title": "Status",
+             "type": "string"
+            },
+            "mode": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Mode"
+            },
+            "completed_at": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Completed At"
+            },
+            "pages_checked": {
+             "default": 0,
+             "title": "Pages Checked",
+             "type": "integer"
+            },
+            "broken_count": {
+             "default": 0,
+             "title": "Broken Count",
+             "type": "integer"
+            },
+            "report_url": {
+             "title": "Report Url",
+             "type": "string"
+            }
+           },
+           "required": [
+            "scan_uuid",
+            "status",
+            "report_url"
+           ],
+           "title": "CrawlSummary",
+           "type": "object"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "schedule": {
+         "anyOf": [
+          {
+           "properties": {
+            "frequency": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Frequency"
+            },
+            "next_run_at": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Next Run At"
+            }
+           },
+           "title": "ScheduleInfo",
+           "type": "object"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        }
+       },
+       "required": [
+        "site_id",
+        "url",
+        "host",
+        "crawl_profile"
+       ],
+       "title": "SiteInfo",
+       "type": "object"
+      },
+      "title": "Sites",
+      "type": "array"
+     },
+     "credits": {
+      "properties": {
+       "used": {
+        "title": "Used",
+        "type": "number"
+       },
+       "limit": {
+        "description": "-1 means unlimited",
+        "title": "Limit",
+        "type": "number"
+       },
+       "remaining": {
+        "description": "-1 means unlimited",
+        "title": "Remaining",
+        "type": "number"
+       },
+       "period": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Period"
+       }
+      },
+      "required": [
+       "used",
+       "limit",
+       "remaining"
+      ],
+      "title": "CreditInfo",
+      "type": "object"
+     },
+     "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "sites",
+     "credits",
+     "truncated"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_scan_status",
+   "title": "Get crawl status",
+   "description": "Returns the progress or result of one PerfBee crawl: status, pages and links checked, broken and not-checked counts, credits charged and a link to the full report.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "scan_uuid": {
+      "description": "The crawl id",
+      "maxLength": 36,
+      "minLength": 36,
+      "type": "string"
+     }
+    },
+    "required": [
+     "scan_uuid"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get crawl status",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "scan_uuid": {
+      "title": "Scan Uuid",
+      "type": "string"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mode"
+     },
+     "started_via": {
+      "enum": [
+       "mcp",
+       "api",
+       "other"
+      ],
+      "title": "Started Via",
+      "type": "string"
+     },
+     "pages_checked": {
+      "default": 0,
+      "title": "Pages Checked",
+      "type": "integer"
+     },
+     "max_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Max Pages"
+     },
+     "links_checked": {
+      "default": 0,
+      "title": "Links Checked",
+      "type": "integer"
+     },
+     "broken_count": {
+      "default": 0,
+      "title": "Broken Count",
+      "type": "integer"
+     },
+     "not_checked_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Not Checked Count"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Started At"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Completed At"
+     },
+     "duration_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Duration S"
+     },
+     "credits_charged": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Credits Charged"
+     },
+     "close_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Close Reason"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "report_url": {
+      "title": "Report Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "scan_uuid",
+     "site",
+     "status",
+     "started_via",
+     "report_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_scan_issues",
+   "title": "Get crawl issues",
+   "description": "Returns the issues found by a completed crawl: broken links and resources with the page and HTML element (XPath) they sit in, page SEO issues and AI-readiness issues, each with a short fix. Pages the site refused are counted as not checked, never as broken. Give scan_uuid or site.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "scan_uuid": {
+      "description": "A crawl id from list_sites, start_crawl or get_scan_status",
+      "maxLength": 36,
+      "type": "string"
+     },
+     "site": {
+      "description": "A site from list_sites, as a URL or domain; the latest completed crawl of it is used",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "category": {
+      "default": "all",
+      "enum": [
+       "all",
+       "broken",
+       "seo",
+       "ai_readiness"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "default": 20,
+      "description": "Issues per answer",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "cursor": {
+      "description": "next_cursor of the previous answer",
+      "maxLength": 200,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get crawl issues",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "scan_uuid": {
+      "title": "Scan Uuid",
+      "type": "string"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mode"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Completed At"
+     },
+     "summary": {
+      "properties": {
+       "broken": {
+        "title": "Broken",
+        "type": "integer"
+       },
+       "seo": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Seo"
+       },
+       "ai_readiness": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Ai Readiness"
+       },
+       "not_checked": {
+        "title": "Not Checked",
+        "type": "integer"
+       },
+       "reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "fast_mode: a fast crawl has no SEO or AI-readiness data",
+        "title": "Reason"
+       }
+      },
+      "required": [
+       "broken",
+       "not_checked"
+      ],
+      "title": "IssueSummary",
+      "type": "object"
+     },
+     "issues": {
+      "items": {
+       "properties": {
+        "id": {
+         "title": "Id",
+         "type": "string"
+        },
+        "category": {
+         "enum": [
+          "broken",
+          "seo",
+          "ai_readiness"
+         ],
+         "title": "Category",
+         "type": "string"
+        },
+        "code": {
+         "title": "Code",
+         "type": "string"
+        },
+        "severity": {
+         "title": "Severity",
+         "type": "string"
+        },
+        "page_url": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Page Url"
+        },
+        "target_url": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Target Url"
+        },
+        "status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status Code"
+        },
+        "resource_type": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Resource Type"
+        },
+        "occurrences": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Occurrences"
+        },
+        "detail": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Detail"
+        },
+        "element": {
+         "anyOf": [
+          {
+           "properties": {
+            "xpath": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Xpath"
+            },
+            "selector": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Selector"
+            },
+            "tag": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Tag"
+            },
+            "text": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Text"
+            }
+           },
+           "title": "IssueElement",
+           "type": "object"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "fix": {
+         "title": "Fix",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "category",
+        "code",
+        "severity",
+        "fix"
+       ],
+       "title": "Issue",
+       "type": "object"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Next Cursor"
+     },
+     "report_url": {
+      "title": "Report Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "scan_uuid",
+     "site",
+     "summary",
+     "issues",
+     "report_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_ai_readiness",
+   "title": "Get AI readiness",
+   "description": "Returns the AI Search Readiness report of a full crawl: whether the AI crawlers of the published bot list may fetch the site by robots.txt, render gap, brand identity markup and counts of page issues that keep pages out of AI answers. Give scan_uuid or site (the latest full crawl is used).",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "scan_uuid": {
+      "description": "A crawl id from list_sites, start_crawl or get_scan_status",
+      "maxLength": 36,
+      "type": "string"
+     },
+     "site": {
+      "description": "A site from list_sites, as a URL or domain; the latest completed crawl of it is used",
+      "maxLength": 2000,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get AI readiness",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "additionalProperties": true,
+    "description": "The dashboard's AI Readiness view; robots, probe and site vary with\nthe report version, so extra fields pass through.",
+    "properties": {
+     "scan_uuid": {
+      "title": "Scan Uuid",
+      "type": "string"
+     },
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     },
+     "report_url": {
+      "title": "Report Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "scan_uuid",
+     "available",
+     "report_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "compare_crawls",
+   "title": "Compare crawls",
+   "description": "Compares a completed crawl with the previous completed crawl of the same site in the same mode: new, disappeared and changed pages, new and fixed broken links. Only what the current crawl saw counts: a link is fixed when it was checked again and works, a page disappeared when it now answers an error or redirect or the crawl covered the whole site (summary.not_reached and not_rechecked count the rest). Give scan_uuid or site. A disappeared page that now redirects has redirect_to (summary.redirected counts them). Give against_scan_uuid to compare with another crawl of the same site and mode instead of the previous one.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "description": "compare_crawls while CRAWL_COMPARE_PICK_ENABLED is on: the same arguments plus a crawl to compare with.",
+    "properties": {
+     "scan_uuid": {
+      "description": "A crawl id from list_sites, start_crawl or get_scan_status",
+      "maxLength": 36,
+      "type": "string"
+     },
+     "site": {
+      "description": "A site from list_sites, as a URL or domain; the latest completed crawl of it is used",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "limit": {
+      "default": 20,
+      "description": "Items per list",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "against_scan_uuid": {
+      "description": "Compare with this crawl of the same site and mode instead of the previous one (a crawl id from list_sites or get_scan_status). The later of the two is the current crawl",
+      "maxLength": 36,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Compare crawls",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "description": "compare_crawls with GONE_CHECK_ENABLED: a disappeared page also says what it answers now and where it redirects.",
+    "properties": {
+     "current": {
+      "properties": {
+       "scan_uuid": {
+        "title": "Scan Uuid",
+        "type": "string"
+       },
+       "completed_at": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Completed At"
+       },
+       "mode": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Mode"
+       },
+       "pages": {
+        "title": "Pages",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "scan_uuid",
+       "pages"
+      ],
+      "title": "CrawlRef",
+      "type": "object"
+     },
+     "previous": {
+      "anyOf": [
+       {
+        "properties": {
+         "scan_uuid": {
+          "title": "Scan Uuid",
+          "type": "string"
+         },
+         "completed_at": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Completed At"
+         },
+         "mode": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Mode"
+         },
+         "pages": {
+          "title": "Pages",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "scan_uuid",
+         "pages"
+        ],
+        "title": "CrawlRef",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Message"
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Summary"
+     },
+     "coverage_gap": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Why pages the current crawl did not reach are not listed as disappeared: 'stopped' (it ended early) or 'scope' (it covered less than the previous crawl); summary.not_reached counts them",
+      "title": "Coverage Gap"
+     },
+     "new_pages": {
+      "default": [],
+      "items": {
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status Code"
+        },
+        "title": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Title"
+        }
+       },
+       "required": [
+        "url"
+       ],
+       "title": "PageRef",
+       "type": "object"
+      },
+      "title": "New Pages",
+      "type": "array"
+     },
+     "disappeared": {
+      "default": [],
+      "items": {
+       "description": "A page of the previous crawl: `status_code` is what it answered then.",
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status Code"
+        },
+        "title": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Title"
+        },
+        "now_status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "What it answers now; null when nothing says (the crawl did not find it and it was not asked again)",
+         "title": "Now Status Code"
+        },
+        "redirect_to": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Where it redirects now, when it does (often on purpose)",
+         "title": "Redirect To"
+        }
+       },
+       "required": [
+        "url"
+       ],
+       "title": "GonePageRef",
+       "type": "object"
+      },
+      "title": "Disappeared",
+      "type": "array"
+     },
+     "changed": {
+      "default": [],
+      "items": {
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "changes": {
+         "additionalProperties": {
+          "additionalProperties": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "type": "object"
+         },
+         "title": "Changes",
+         "type": "object"
+        }
+       },
+       "required": [
+        "url",
+        "changes"
+       ],
+       "title": "PageChange",
+       "type": "object"
+      },
+      "title": "Changed",
+      "type": "array"
+     },
+     "new_broken": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "New Broken",
+      "type": "array"
+     },
+     "fixed_broken": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Fixed Broken",
+      "type": "array"
+     },
+     "truncated": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "default": {},
+      "title": "Truncated",
+      "type": "object"
+     }
+    },
+    "required": [
+     "current"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_fixes",
+   "title": "Get fixes",
+   "description": "Returns a site's fix list, most important first: each issue grouped by page template (one template change fixes every page built from it), the whole site or separate pages, broken links with the element they sit in, with why it ranks there, what is wrong, why it matters and how to fix it. status resolved lists what scans saw fixed. Give a site from list_sites. Each fix has a fix_id: get_fix_pages lists its pages and the element to change, check_fix reads them again to see whether it is fixed.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "status": {
+      "default": "open",
+      "description": "open: what to fix, most important first. resolved: what scans saw fixed",
+      "enum": [
+       "open",
+       "resolved"
+      ],
+      "type": "string"
+     },
+     "limit": {
+      "default": 10,
+      "description": "Fixes per answer",
+      "maximum": 30,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "site"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get fixes",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "open": {
+      "title": "Open",
+      "type": "integer"
+     },
+     "resolved": {
+      "title": "Resolved",
+      "type": "integer"
+     },
+     "fixes": {
+      "items": {
+       "properties": {
+        "rank": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Place in the open list, 1 = fix first",
+         "title": "Rank"
+        },
+        "issue": {
+         "title": "Issue",
+         "type": "string"
+        },
+        "label": {
+         "title": "Label",
+         "type": "string"
+        },
+        "severity": {
+         "enum": [
+          "error",
+          "warning",
+          "info"
+         ],
+         "title": "Severity",
+         "type": "string"
+        },
+        "scope": {
+         "description": "Where it is: one template, the whole site, separate pages or one broken URL",
+         "title": "Scope",
+         "type": "string"
+        },
+        "pages": {
+         "description": "Pages affected, or pages that link to a broken URL",
+         "title": "Pages",
+         "type": "integer"
+        },
+        "template_pages": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Template Pages"
+        },
+        "status": {
+         "title": "Status",
+         "type": "string"
+        },
+        "why_this_rank": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Why This Rank"
+        },
+        "what_is_wrong": {
+         "title": "What Is Wrong",
+         "type": "string"
+        },
+        "why_it_matters": {
+         "title": "Why It Matters",
+         "type": "string"
+        },
+        "how_to_fix": {
+         "title": "How To Fix",
+         "type": "string"
+        },
+        "example_url": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Example Url"
+        },
+        "last_check": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "The latest Check if fixed, in words",
+         "title": "Last Check"
+        },
+        "fix_url": {
+         "title": "Fix Url",
+         "type": "string"
+        },
+        "fix_id": {
+         "description": "Give it to get_fix_pages (where the fix goes) or check_fix (was it fixed?)",
+         "title": "Fix Id",
+         "type": "integer"
+        }
+       },
+       "required": [
+        "issue",
+        "label",
+        "severity",
+        "scope",
+        "pages",
+        "status",
+        "what_is_wrong",
+        "why_it_matters",
+        "how_to_fix",
+        "fix_url",
+        "fix_id"
+       ],
+       "title": "AgentFixItem",
+       "type": "object"
+      },
+      "title": "Fixes",
+      "type": "array"
+     },
+     "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+     },
+     "fixes_url": {
+      "title": "Fixes Url",
+      "type": "string"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Message"
+     }
+    },
+    "required": [
+     "site",
+     "open",
+     "resolved",
+     "fixes",
+     "truncated",
+     "fixes_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "start_crawl",
+   "title": "Start a crawl",
+   "description": "Starts a PerfBee crawl of a site in the user's My Sites list. Spends the user's PerfBee credits for the pages actually checked; pages a site refuses are free. Returns at once; use get_scan_status to follow it.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain. A URL with a path crawls that folder.",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "mode": {
+      "default": "full",
+      "description": "full: links plus SEO, structured data and AI readiness for every page. fast: links only, fewer credits.",
+      "enum": [
+       "full",
+       "fast"
+      ],
+      "type": "string"
+     },
+     "max_pages": {
+      "default": 100,
+      "description": "Pages to check at most",
+      "maximum": 500,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "render_js": {
+      "default": false,
+      "description": "Render pages that need JavaScript (smart rendering). Rendered pages cost more.",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "site"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Start a crawl",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true,
+    "idempotentHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "scan_uuid": {
+      "title": "Scan Uuid",
+      "type": "string"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "already_running": {
+      "title": "Already Running",
+      "type": "boolean"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mode"
+     },
+     "max_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Max Pages"
+     },
+     "render_js": {
+      "default": false,
+      "title": "Render Js",
+      "type": "boolean"
+     },
+     "credits": {
+      "anyOf": [
+       {
+        "properties": {
+         "per_page": {
+          "title": "Per Page",
+          "type": "number"
+         },
+         "max_cost": {
+          "title": "Max Cost",
+          "type": "number"
+         },
+         "remaining_before": {
+          "description": "-1 means unlimited",
+          "title": "Remaining Before",
+          "type": "number"
+         },
+         "reserved": {
+          "default": 0,
+          "description": "Credits the workspace's running API crawls may still spend",
+          "title": "Reserved",
+          "type": "number"
+         }
+        },
+        "required": [
+         "per_page",
+         "max_cost",
+         "remaining_before"
+        ],
+        "title": "CrawlCredits",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "report_url": {
+      "title": "Report Url",
+      "type": "string"
+     },
+     "check_status_after_s": {
+      "default": 30,
+      "title": "Check Status After S",
+      "type": "integer"
+     },
+     "welcome": {
+      "default": false,
+      "description": "The account's first crawl: Detailed, up to 250 pages, no credits used",
+      "title": "Welcome",
+      "type": "boolean"
+     },
+     "site_added": {
+      "default": false,
+      "description": "The site was added to the user's My Sites list",
+      "title": "Site Added",
+      "type": "boolean"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Message"
+     }
+    },
+    "required": [
+     "scan_uuid",
+     "site",
+     "status",
+     "already_running",
+     "report_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_fix_pages",
+   "title": "Get a fix's pages",
+   "description": "Returns where one fix from get_fixes goes, to find it in the site's code: for a broken link, the pages that link to it with the link text and XPath; for other fixes, the affected pages (most linked first) with the CSS selector of the element and what the page has there today. A template fix names the template: one change to it fixes every page. Give a site and a fix_id from get_fixes.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "fix_id": {
+      "description": "The fix's fix_id from get_fixes",
+      "minimum": 1,
+      "type": "integer"
+     },
+     "limit": {
+      "default": 20,
+      "description": "Pages per answer",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "cursor": {
+      "description": "next_cursor of the previous answer",
+      "maxLength": 40,
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "fix_id"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get a fix's pages",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "fix_id": {
+      "title": "Fix Id",
+      "type": "integer"
+     },
+     "issue": {
+      "title": "Issue",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "kind": {
+      "description": "pages: the pages that have the issue. links: the pages that link to the broken URL",
+      "enum": [
+       "pages",
+       "links"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "broken_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Broken Url"
+     },
+     "template": {
+      "anyOf": [
+       {
+        "properties": {
+         "label": {
+          "title": "Label",
+          "type": "string"
+         },
+         "pages": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Pages"
+         },
+         "example_url": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Example Url"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "title": "FixTemplate",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Every page is built from this template: one change to it fixes them all"
+     },
+     "how_to_fix": {
+      "title": "How To Fix",
+      "type": "string"
+     },
+     "pages": {
+      "items": {
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "inbound_links": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Pages of the site that link to this page",
+         "title": "Inbound Links"
+        },
+        "status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status Code"
+        },
+        "element": {
+         "anyOf": [
+          {
+           "properties": {
+            "selector": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "description": "CSS selector of the element to change",
+             "title": "Selector"
+            },
+            "xpath": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "description": "XPath of the link on the page, as the crawler found it",
+             "title": "Xpath"
+            },
+            "tag": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Tag"
+            },
+            "anchor_text": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Anchor Text"
+            },
+            "current_value": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "description": "What the page has there today",
+             "title": "Current Value"
+            }
+           },
+           "title": "FixPageElement",
+           "type": "object"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        }
+       },
+       "required": [
+        "url"
+       ],
+       "title": "FixPageItem",
+       "type": "object"
+      },
+      "title": "Pages",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Next Cursor"
+     },
+     "fix_url": {
+      "title": "Fix Url",
+      "type": "string"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Message"
+     }
+    },
+    "required": [
+     "site",
+     "fix_id",
+     "issue",
+     "label",
+     "kind",
+     "how_to_fix",
+     "pages",
+     "fix_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "check_fix",
+   "title": "Check if a fix worked",
+   "description": "Reads a fix's pages again to see whether it is fixed, after the site's code was changed: the 25 most-linked pages and 5 others (scope sample) or every page up to 2,000 (scope all). Spends the user's PerfBee credits for the pages read. Returns at once: the check runs in the background. Tell the user it has started; get_scan_status and then get_fixes show the result when the user asks. Give a site and a fix_id from get_fixes.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "fix_id": {
+      "description": "The fix's fix_id from get_fixes",
+      "minimum": 1,
+      "type": "integer"
+     },
+     "scope": {
+      "default": "sample",
+      "description": "sample: the 25 most-linked pages and 5 others. all: every page of the fix, up to 2,000",
+      "enum": [
+       "sample",
+       "all"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "fix_id"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Check if a fix worked",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true,
+    "idempotentHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "fix_id": {
+      "title": "Fix Id",
+      "type": "integer"
+     },
+     "scan_uuid": {
+      "title": "Scan Uuid",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "pages_to_check": {
+      "title": "Pages To Check",
+      "type": "integer"
+     },
+     "scope": {
+      "enum": [
+       "sample",
+       "all"
+      ],
+      "title": "Scope",
+      "type": "string"
+     },
+     "credits": {
+      "properties": {
+       "per_page": {
+        "title": "Per Page",
+        "type": "number"
+       },
+       "max_cost": {
+        "title": "Max Cost",
+        "type": "number"
+       },
+       "remaining_before": {
+        "description": "-1 means unlimited",
+        "title": "Remaining Before",
+        "type": "number"
+       }
+      },
+      "required": [
+       "per_page",
+       "max_cost",
+       "remaining_before"
+      ],
+      "title": "CheckCredits",
+      "type": "object"
+     },
+     "fix_url": {
+      "title": "Fix Url",
+      "type": "string"
+     },
+     "check_status_after_s": {
+      "default": 60,
+      "title": "Check Status After S",
+      "type": "integer"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "fix_id",
+     "scan_uuid",
+     "status",
+     "pages_to_check",
+     "scope",
+     "credits",
+     "fix_url",
+     "message"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "find_pages",
+   "title": "Find pages",
+   "description": "Searches the site's page list from its latest crawls (PerfBee's Site Pages): every URL with its status, redirect, indexability, SEO fields and issues. Filter by view, status (broken, redirect, not_checked), issue code, indexability, a path prefix (/blog/) or text in the URL. Give url to look up one URL with the pages that link to it. Reads only what the crawls stored: recheck_url checks a URL now. Uses no credits.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "url": {
+      "description": "One URL or path (/pricing) to look up, with the pages that link to it. The filters are then ignored",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "view": {
+      "default": "pages",
+      "description": "pages: HTML pages. resources: images, scripts, styles, fonts and the site's files. links_out: pages and files outside the site that it links to. missing: URLs a later full crawl no longer found",
+      "enum": [
+       "pages",
+       "resources",
+       "links_out",
+       "missing"
+      ],
+      "type": "string"
+     },
+     "status": {
+      "description": "broken: 4xx/5xx or no answer. gone: 410. not_checked: the site refused the crawler or robots.txt kept it out",
+      "enum": [
+       "ok",
+       "redirect",
+       "broken",
+       "gone",
+       "not_checked",
+       "unknown"
+      ],
+      "type": "string"
+     },
+     "issue": {
+      "description": "An issue code, as get_fixes or get_scan_issues name it (title_too_long)",
+      "maxLength": 40,
+      "type": "string"
+     },
+     "indexability": {
+      "enum": [
+       "indexable",
+       "non_indexable",
+       "unknown"
+      ],
+      "type": "string"
+     },
+     "change": {
+      "description": "Only URLs new or changed in the latest crawl",
+      "enum": [
+       "new",
+       "changed"
+      ],
+      "type": "string"
+     },
+     "prefix": {
+      "description": "Only URLs that start with this: a path (/blog/) or a full URL",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "search": {
+      "description": "Only URLs that contain this text",
+      "maxLength": 200,
+      "type": "string"
+     },
+     "count": {
+      "default": false,
+      "description": "Also count every URL that matches (a slower answer)",
+      "type": "boolean"
+     },
+     "limit": {
+      "default": 20,
+      "description": "Pages per answer",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "cursor": {
+      "description": "next_cursor of the previous answer",
+      "maxLength": 40,
+      "type": "string"
+     }
+    },
+    "required": [
+     "site"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Find pages",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "view": {
+      "title": "View",
+      "type": "string"
+     },
+     "crawl_uuid": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "The crawl the list shows",
+      "title": "Crawl Uuid"
+     },
+     "crawled_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Crawled At"
+     },
+     "coverage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "complete: the crawl covered the whole site. update: only part of it, so a URL may be missing from the list",
+      "title": "Coverage"
+     },
+     "pages": {
+      "items": {
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "status": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "ok, redirect, broken, gone, not_checked or unknown",
+         "title": "Status"
+        },
+        "status_code": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status Code"
+        },
+        "type": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Type"
+        },
+        "scope": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "internal, outside_folder or external",
+         "title": "Scope"
+        },
+        "redirect_target": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Redirect Target"
+        },
+        "found_on_page": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "A page where the crawl first found this URL",
+         "title": "Found On Page"
+        },
+        "indexability": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Indexability"
+        },
+        "indexability_reason": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Indexability Reason"
+        },
+        "issues": {
+         "items": {
+          "properties": {
+           "code": {
+            "title": "Code",
+            "type": "string"
+           },
+           "label": {
+            "title": "Label",
+            "type": "string"
+           },
+           "severity": {
+            "title": "Severity",
+            "type": "string"
+           }
+          },
+          "required": [
+           "code",
+           "label",
+           "severity"
+          ],
+          "title": "PageIssue",
+          "type": "object"
+         },
+         "title": "Issues",
+         "type": "array"
+        },
+        "title": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Title"
+        },
+        "meta_description": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Meta Description"
+        },
+        "h1": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "H1"
+        },
+        "canonical_url": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Canonical Url"
+        },
+        "inbound_links": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Pages of the site that link here",
+         "title": "Inbound Links"
+        },
+        "crawl_depth": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Clicks from the start page",
+         "title": "Crawl Depth"
+        },
+        "in_sitemap": {
+         "anyOf": [
+          {
+           "type": "boolean"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "In Sitemap"
+        },
+        "rechecked_at": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "Set when recheck_url or the dashboard checked it again after the crawl",
+         "title": "Rechecked At"
+        },
+        "missing_since": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Missing Since"
+        }
+       },
+       "required": [
+        "url",
+        "issues"
+       ],
+       "title": "SitePageItem",
+       "type": "object"
+      },
+      "title": "Pages",
+      "type": "array"
+     },
+     "linking_pages": {
+      "anyOf": [
+       {
+        "properties": {
+         "total": {
+          "description": "Pages that link here in the crawl that last saw it",
+          "title": "Total",
+          "type": "integer"
+         },
+         "pages": {
+          "items": {
+           "properties": {
+            "url": {
+             "title": "Url",
+             "type": "string"
+            },
+            "anchor_text": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Anchor Text"
+            },
+            "xpath": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Xpath"
+            }
+           },
+           "required": [
+            "url"
+           ],
+           "title": "LinkingPage",
+           "type": "object"
+          },
+          "title": "Pages",
+          "type": "array"
+         }
+        },
+        "required": [
+         "total",
+         "pages"
+        ],
+        "title": "LinkingPages",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Only when url was given"
+     },
+     "matched": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Every URL that matches; only when count was asked",
+      "title": "Matched"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Next Cursor"
+     },
+     "site_pages_url": {
+      "title": "Site Pages Url",
+      "type": "string"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Message"
+     }
+    },
+    "required": [
+     "site",
+     "view",
+     "pages",
+     "site_pages_url"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "recheck_url",
+   "title": "Recheck a URL now",
+   "description": "Checks one URL of the user's site right now from PerfBee's crawler: its status code, redirect chain and what the page says (title, meta description, H1, canonical, robots). With links_to it also says whether the page still links to that URL. Use it after the site's code was changed and deployed, to see a fix live in seconds; check_fix reads every page of a fix. Changes nothing in PerfBee: Site Pages keeps the crawls' answers. Uses no credits; at most 10 URLs a minute. Give a site and a URL or path of it.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "url": {
+      "description": "A URL or path (/old-page) of the site, or a URL find_pages lists for it",
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     "links_to": {
+      "description": "Also say whether the page still links to this URL (after removing a broken link): a path (/old-page) or a full http(s) URL",
+      "maxLength": 2000,
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "url"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Recheck a URL now",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true,
+    "idempotentHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     },
+     "status": {
+      "description": "The URL itself: ok, redirect, broken, gone or not_checked",
+      "title": "Status",
+      "type": "string"
+     },
+     "final_status": {
+      "description": "Where it ends after any redirects: ok, broken, gone, not_checked or unknown",
+      "title": "Final Status",
+      "type": "string"
+     },
+     "status_code": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "The final answer's code, after any redirects",
+      "title": "Status Code"
+     },
+     "redirects": {
+      "items": {
+       "properties": {
+        "url": {
+         "title": "Url",
+         "type": "string"
+        },
+        "to": {
+         "title": "To",
+         "type": "string"
+        },
+        "status": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Status"
+        }
+       },
+       "required": [
+        "url",
+        "to"
+       ],
+       "title": "RedirectHop",
+       "type": "object"
+      },
+      "title": "Redirects",
+      "type": "array"
+     },
+     "final_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Final Url"
+     },
+     "block_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Why it was not checked (robots_disallowed, a bot wall)",
+      "title": "Block Reason"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Error"
+     },
+     "response_time_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Response Time Ms"
+     },
+     "page": {
+      "anyOf": [
+       {
+        "properties": {
+         "title": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Title"
+         },
+         "meta_description": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Meta Description"
+         },
+         "h1": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "H1"
+         },
+         "h1_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "H1 Count"
+         },
+         "canonical_url": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Canonical Url"
+         },
+         "meta_robots": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Meta Robots"
+         },
+         "indexable": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "False when the page's meta robots tag says noindex (the X-Robots-Tag header is not read here)",
+          "title": "Indexable"
+         },
+         "word_count": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Word Count"
+         },
+         "images_missing_alt": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Images Missing Alt"
+         }
+        },
+        "title": "RecheckedPage",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "What the page says now, when it answered with HTML"
+     },
+     "links_to": {
+      "anyOf": [
+       {
+        "properties": {
+         "url": {
+          "title": "Url",
+          "type": "string"
+         },
+         "found": {
+          "title": "Found",
+          "type": "boolean"
+         },
+         "count": {
+          "description": "Links on the page that lead to url",
+          "title": "Count",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "url",
+         "found",
+         "count"
+        ],
+        "title": "LinksTo",
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "checked_at": {
+      "title": "Checked At",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "url",
+     "status",
+     "final_status",
+     "redirects",
+     "checked_at",
+     "message"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_redirect_map",
+   "title": "Get the redirect map",
+   "description": "Pages of a site in My Sites that answer 404 or 410 in PerfBee's latest crawls, most linked first, each with a suggested new URL or the one the user chose, and broken URLs caused by link code (fix the links, do not redirect them). format apache, nginx, cloudflare or shopify returns a rule file of the redirects the user approved in PerfBee (accounts with exports); suggestions are approved in the dashboard, not here. Reads only; uses no credits.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "format": {
+      "default": "list",
+      "description": "list: the redirects with their state. apache, nginx, cloudflare, shopify: a rule file of the redirects the user approved in PerfBee",
+      "enum": [
+       "list",
+       "apache",
+       "nginx",
+       "cloudflare",
+       "shopify"
+      ],
+      "type": "string"
+     },
+     "show": {
+      "default": "all",
+      "description": "list only: ready (has a new URL), needs_target, skipped (left out)",
+      "enum": [
+       "all",
+       "ready",
+       "needs_target",
+       "skipped"
+      ],
+      "type": "string"
+     },
+     "q": {
+      "description": "Only old or new URLs that contain this text",
+      "maxLength": 200,
+      "type": "string"
+     },
+     "cursor": {
+      "description": "next_cursor of the previous answer",
+      "maxLength": 40,
+      "type": "string"
+     },
+     "part": {
+      "default": 1,
+      "description": "Rule file formats: the part to read when parts > 1",
+      "maximum": 500,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "site"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Get the redirect map",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "format": {
+      "title": "Format",
+      "type": "string"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "rows": {
+      "anyOf": [
+       {
+        "items": {
+         "properties": {
+          "old_url": {
+           "title": "Old Url",
+           "type": "string"
+          },
+          "status_code": {
+           "title": "Status Code",
+           "type": "integer"
+          },
+          "inbound_links": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "title": "Inbound Links"
+          },
+          "still_linked": {
+           "description": "The latest crawl still found links to the old URL",
+           "title": "Still Linked",
+           "type": "boolean"
+          },
+          "new_url": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "title": "New Url"
+          },
+          "reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "description": "Why this new URL: same_name, similar_name, parent_folder, or chosen by the user",
+           "title": "Reason"
+          },
+          "state": {
+           "description": "ready, needs_target or skipped",
+           "title": "State",
+           "type": "string"
+          },
+          "approved": {
+           "description": "The user saved this row in PerfBee; only approved ready rows go into a rule file",
+           "title": "Approved",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "old_url",
+          "status_code",
+          "still_linked",
+          "state",
+          "approved"
+         ],
+         "title": "RedirectRow",
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rows"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Next Cursor"
+     },
+     "rules": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "The rule file's text (this part)",
+      "title": "Rules"
+     },
+     "rules_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rules Count"
+     },
+     "file_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "File Name"
+     },
+     "part": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Part"
+     },
+     "parts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Parts"
+     },
+     "link_mistakes": {
+      "description": "Broken URLs made by link code (a redirect would hide them): fix the links instead",
+      "items": {
+       "properties": {
+        "ending": {
+         "title": "Ending",
+         "type": "string"
+        },
+        "count": {
+         "title": "Count",
+         "type": "integer"
+        },
+        "examples": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Examples",
+         "type": "array"
+        }
+       },
+       "required": [
+        "ending",
+        "count",
+        "examples"
+       ],
+       "title": "LinkMistakeOut",
+       "type": "object"
+      },
+      "title": "Link Mistakes",
+      "type": "array"
+     },
+     "truncated": {
+      "default": false,
+      "title": "Truncated",
+      "type": "boolean"
+     },
+     "redirects_url": {
+      "title": "Redirects Url",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "site",
+     "format",
+     "counts",
+     "link_mistakes",
+     "redirects_url",
+     "message"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "test_page_speed",
+   "title": "Test a page's speed",
+   "description": "Runs Google PageSpeed Insights (Lighthouse) on one page of a site in My Sites, mobile and desktop: score, LCP, CLS, TBT, real-user Core Web Vitals when Chrome has them, the LCP element and the audits that cost the most with the files or elements behind them. Spends PerfBee credits (the performance test rate) when a test runs; a test from the last 30 minutes is returned with no new charge (new true runs another). A test takes about a minute: when ready is false, call again after retry_after_s.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "url": {
+      "description": "A URL or path (/pricing) of the site",
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     "new": {
+      "default": false,
+      "description": "Run a new test even when one from the last 30 minutes exists (after changing the page)",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "site",
+     "url"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Test a page's speed",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true,
+    "idempotentHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "ready": {
+      "description": "ready is false while the check still runs: call this tool again with the same arguments after retry_after_s seconds. That call is free.",
+      "title": "Ready",
+      "type": "boolean"
+     },
+     "retry_after_s": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Retry After S"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     },
+     "tested_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Tested At"
+     },
+     "ran_now": {
+      "default": false,
+      "description": "The test ran during this call and its credits were charged now; false for a test that ran earlier (reading it again is free)",
+      "title": "Ran Now",
+      "type": "boolean"
+     },
+     "credits_used": {
+      "default": 0,
+      "description": "Credits this call spent",
+      "title": "Credits Used",
+      "type": "number"
+     },
+     "devices": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "properties": {
+          "performance_score": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "title": "Performance Score"
+          },
+          "lab": {
+           "properties": {
+            "lcp_ms": {
+             "anyOf": [
+              {
+               "type": "integer"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Lcp Ms"
+            },
+            "cls": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Cls"
+            },
+            "tbt_ms": {
+             "anyOf": [
+              {
+               "type": "integer"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Tbt Ms"
+            },
+            "fcp_ms": {
+             "anyOf": [
+              {
+               "type": "integer"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Fcp Ms"
+            },
+            "speed_index_ms": {
+             "anyOf": [
+              {
+               "type": "integer"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "default": null,
+             "title": "Speed Index Ms"
+            }
+           },
+           "title": "LabMetrics",
+           "type": "object"
+          },
+          "field": {
+           "anyOf": [
+            {
+             "properties": {
+              "scope": {
+               "description": "page, or origin when the page has too few visits of its own",
+               "title": "Scope",
+               "type": "string"
+              },
+              "overall": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null,
+               "title": "Overall"
+              },
+              "source": {
+               "title": "Source",
+               "type": "string"
+              },
+              "lcp_ms": {
+               "anyOf": [
+                {
+                 "properties": {
+                  "p75": {
+                   "anyOf": [
+                    {
+                     "type": "number"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "title": "P75"
+                  },
+                  "rating": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "description": "good, needs_improvement or poor",
+                   "title": "Rating"
+                  }
+                 },
+                 "title": "FieldMetric",
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null
+              },
+              "inp_ms": {
+               "anyOf": [
+                {
+                 "properties": {
+                  "p75": {
+                   "anyOf": [
+                    {
+                     "type": "number"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "title": "P75"
+                  },
+                  "rating": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "description": "good, needs_improvement or poor",
+                   "title": "Rating"
+                  }
+                 },
+                 "title": "FieldMetric",
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null
+              },
+              "cls": {
+               "anyOf": [
+                {
+                 "properties": {
+                  "p75": {
+                   "anyOf": [
+                    {
+                     "type": "number"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "title": "P75"
+                  },
+                  "rating": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "description": "good, needs_improvement or poor",
+                   "title": "Rating"
+                  }
+                 },
+                 "title": "FieldMetric",
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null
+              },
+              "fcp_ms": {
+               "anyOf": [
+                {
+                 "properties": {
+                  "p75": {
+                   "anyOf": [
+                    {
+                     "type": "number"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "title": "P75"
+                  },
+                  "rating": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "description": "good, needs_improvement or poor",
+                   "title": "Rating"
+                  }
+                 },
+                 "title": "FieldMetric",
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null
+              },
+              "ttfb_ms": {
+               "anyOf": [
+                {
+                 "properties": {
+                  "p75": {
+                   "anyOf": [
+                    {
+                     "type": "number"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "title": "P75"
+                  },
+                  "rating": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "default": null,
+                   "description": "good, needs_improvement or poor",
+                   "title": "Rating"
+                  }
+                 },
+                 "title": "FieldMetric",
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null
+              }
+             },
+             "required": [
+              "scope",
+              "source"
+             ],
+             "title": "FieldData",
+             "type": "object"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "description": "Real-user data from the Chrome UX Report; null when Chrome has too little traffic for this page and site"
+          },
+          "lcp_element": {
+           "anyOf": [
+            {
+             "properties": {
+              "element": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null,
+               "title": "Element"
+              },
+              "snippet": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "default": null,
+               "title": "Snippet"
+              }
+             },
+             "title": "LcpElement",
+             "type": "object"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null
+          },
+          "opportunities": {
+           "description": "The failing Lighthouse audits that cost the most",
+           "items": {
+            "properties": {
+             "id": {
+              "description": "Lighthouse audit id",
+              "title": "Id",
+              "type": "string"
+             },
+             "title": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "default": null,
+              "title": "Title"
+             },
+             "display_value": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "default": null,
+              "title": "Display Value"
+             },
+             "savings_ms": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "default": null,
+              "title": "Savings Ms"
+             },
+             "savings_kib": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "default": null,
+              "title": "Savings Kib"
+             },
+             "items": {
+              "items": {
+               "properties": {
+                "url": {
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null,
+                 "title": "Url"
+                },
+                "element": {
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null,
+                 "description": "CSS selector of the element",
+                 "title": "Element"
+                },
+                "snippet": {
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null,
+                 "description": "The element's HTML",
+                 "title": "Snippet"
+                },
+                "wasted_ms": {
+                 "anyOf": [
+                  {
+                   "type": "integer"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null,
+                 "title": "Wasted Ms"
+                },
+                "wasted_kib": {
+                 "anyOf": [
+                  {
+                   "type": "number"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null,
+                 "title": "Wasted Kib"
+                }
+               },
+               "title": "SpeedItem",
+               "type": "object"
+              },
+              "title": "Items",
+              "type": "array"
+             }
+            },
+            "required": [
+             "id",
+             "items"
+            ],
+            "title": "SpeedOpportunity",
+            "type": "object"
+           },
+           "title": "Opportunities",
+           "type": "array"
+          }
+         },
+         "required": [
+          "lab",
+          "opportunities"
+         ],
+         "title": "DeviceResult",
+         "type": "object"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "mobile and desktop",
+      "title": "Devices"
+     },
+     "page_detail_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "The page in PerfBee's Site Pages, with this test",
+      "title": "Page Detail Url"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ready",
+     "site",
+     "url",
+     "message"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_critical_css",
+   "title": "Extract Critical CSS",
+   "description": "Extracts the Critical CSS of one page of a site in My Sites: the CSS its first screen needs on mobile and desktop, merged, to inline in <head> so the page draws before the full stylesheet loads. Returns the CSS and how to use it. Spends PerfBee credits (the Critical CSS rate) when an extraction runs; one from the last 24 hours is returned with no new charge (new true runs another). It can take a few minutes: when ready is false, call again after retry_after_s. A long CSS comes in parts (part).",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "site": {
+      "description": "A site from list_sites, as a URL or domain",
+      "maxLength": 2000,
+      "minLength": 3,
+      "type": "string"
+     },
+     "url": {
+      "description": "A URL or path (/pricing) of the site",
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     "new": {
+      "default": false,
+      "description": "Extract again even when an extraction from the last 24 hours exists",
+      "type": "boolean"
+     },
+     "part": {
+      "default": 1,
+      "description": "The part of the CSS to read when parts > 1",
+      "maximum": 500,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "site",
+     "url"
+    ],
+    "type": "object"
+   },
+   "annotations": {
+    "title": "Extract Critical CSS",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true,
+    "idempotentHint": false
+   },
+   "outputSchema": {
+    "properties": {
+     "ready": {
+      "description": "ready is false while the check still runs: call this tool again with the same arguments after retry_after_s seconds. That call is free.",
+      "title": "Ready",
+      "type": "boolean"
+     },
+     "retry_after_s": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Retry After S"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     },
+     "extracted_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Extracted At"
+     },
+     "ran_now": {
+      "default": false,
+      "title": "Ran Now",
+      "type": "boolean"
+     },
+     "credits_used": {
+      "default": 0,
+      "title": "Credits Used",
+      "type": "number"
+     },
+     "viewports": {
+      "description": "The screens the CSS covers: mobile 375x667, desktop 1920x1080",
+      "items": {
+       "type": "string"
+      },
+      "title": "Viewports",
+      "type": "array"
+     },
+     "css": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "This part of the critical CSS",
+      "title": "Css"
+     },
+     "css_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Size of the whole critical CSS",
+      "title": "Css Bytes"
+     },
+     "part": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Part"
+     },
+     "parts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Parts"
+     },
+     "how_to_use": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "How To Use"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ready",
+     "site",
+     "url",
+     "message"
+    ],
+    "type": "object"
+   }
+  }
+ ]
+}

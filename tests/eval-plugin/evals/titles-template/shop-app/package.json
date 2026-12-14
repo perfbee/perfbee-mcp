@@ -1,0 +1,10 @@
+{
+  "name": "shop-app",
+  "private": true,
+  "description": "A small Next.js App Router site used by the PerfBee plugin's evals. Not a real shop.",
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

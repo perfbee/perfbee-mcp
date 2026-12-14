@@ -1,0 +1,4 @@
+---
+type: fixed
+---
+{"site": "https://www.your-site.com", "open": 1, "resolved": 0, "fixes": [{"rank": 1, "issue": "structured_data_errors", "label": "Structured data missing Google's required properties", "severity": "warning", "scope": "template /products/*", "pages": 3, "template_pages": 3, "status": "open", "why_this_rank": "Warning · template /products/*", "what_is_wrong": "A structured data block misses a property Google requires.", "why_it_matters": "", "how_to_fix": "Add the missing property in the template or SEO plugin that writes the block. Page Detail > Page checks lists each block and the property. Then test the page with Google's Rich Results Test.", "example_url": "https://www.your-site.com/products/alpine-2-tent", "last_check": null, "fix_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=101&fix=4201", "fix_id": 4201}], "truncated": false, "fixes_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=101", "message": null}

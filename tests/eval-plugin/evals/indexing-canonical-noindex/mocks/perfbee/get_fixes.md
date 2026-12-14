@@ -1,0 +1,4 @@
+---
+type: fixed
+---
+{"site": "https://www.your-site.com", "open": 1, "resolved": 0, "fixes": [{"rank": 1, "issue": "canonical_to_noindex", "label": "Canonical to a noindex page", "severity": "warning", "scope": "template /products/*", "pages": 3, "template_pages": 3, "status": "open", "why_this_rank": "Warning · template /products/*", "what_is_wrong": "The canonical names a page that says noindex.", "why_it_matters": "", "how_to_fix": "Point the canonical to an indexable page, or remove noindex from that page.", "example_url": "https://www.your-site.com/products/alpine-2-tent", "last_check": null, "fix_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=101&fix=4401", "fix_id": 4401}], "truncated": false, "fixes_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=101", "message": null}

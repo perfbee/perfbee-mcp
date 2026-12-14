@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "alpine-2-tent",
+    "name": "Alpine 2 tent",
+    "description": "A two-person tent for three seasons that pitches in five minutes.",
+    "image": "/images/alpine-2-tent.jpg",
+    "colors": [
+      "green",
+      "orange"
+    ],
+    "price": 349,
+    "currency": "EUR",
+    "inStock": true
+  },
+  {
+    "slug": "summit-1-tent",
+    "name": "Summit 1 tent",
+    "description": "A one-person tent for fast trips above the tree line.",
+    "image": "/images/summit-1-tent.jpg",
+    "colors": [
+      "orange"
+    ],
+    "price": 289,
+    "currency": "EUR",
+    "inStock": false
+  },
+  {
+    "slug": "trail-30-pack",
+    "name": "Trail 30 pack",
+    "description": "A 30-litre day pack with a rain cover.",
+    "image": "/images/trail-30-pack.jpg",
+    "colors": [
+      "black",
+      "blue"
+    ],
+    "price": 119,
+    "currency": "EUR",
+    "inStock": true
+  }
+]

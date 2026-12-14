@@ -165,6 +165,15 @@ and sign in with `/mcp`. Its calls are paid from your DataForSEO balance, a few 
 uses your PerfBee credits, and so do a speed test and a Critical CSS extraction. Unless you asked for it yourself,
 the skills say what it will check and wait for your yes before they start one.
 
+The skills have test cases in [`tests/eval-plugin/evals/`](tests/eval-plugin/evals/): a prompt, PerfBee's answers
+as fixed sample data (no account or credits needed) and the checks each answer must pass. `tests/eval-plugin` is a
+copy of the plugin for tests only: it links to the plugin's skills, so the plugin itself ships without the test files.
+Run them with Claude Code:
+
+```shell
+claude plugin eval tests/eval-plugin --scaffold --allow-tools Edit Write --judge-model sonnet
+```
+
 ## Limits
 
 - At most 500 pages per crawl. Larger crawls run from the dashboard.

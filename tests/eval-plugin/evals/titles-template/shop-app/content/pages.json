@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "about",
+    "name": "About us",
+    "heading": "Outdoor gear, tested on the trail",
+    "body": [
+      "Acme Outdoor sells tents, sleeping bags, backpacks and rain jackets for hikers and campers.",
+      "Our staff test every tent and backpack on a weekend trip before we stock it.",
+      "We run one shop and a repair workshop, and we ship orders across the country."
+    ]
+  },
+  {
+    "slug": "repairs",
+    "name": "Repairs",
+    "heading": "Gear repairs",
+    "body": [
+      "Our workshop repairs tents, sleeping bags, backpacks and rain jackets, whichever shop you bought them from.",
+      "We replace zips, patch tears, re-proof waterproof fabric and fix broken tent poles.",
+      "Most repairs take 5 to 10 working days. We send a quote before we start."
+    ]
+  },
+  {
+    "slug": "rentals",
+    "name": "Rentals",
+    "heading": "Rent camping gear",
+    "body": [
+      "Rent a tent, a sleeping bag or a stove for a weekend or a week instead of buying one.",
+      "Every rental is cleaned and checked after each trip.",
+      "Collect your rental from the shop or have it delivered to your door."
+    ]
+  }
+]

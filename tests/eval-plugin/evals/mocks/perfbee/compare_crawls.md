@@ -1,0 +1,4 @@
+---
+type: fixed
+---
+{"current": {"scan_uuid": "5f1c2a8e-0b7d-4c1e-9a3f-2d6e8b4c7a10", "completed_at": "2026-12-12T09:14:03Z", "mode": "full", "pages": 412}, "previous": {"scan_uuid": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "completed_at": "2026-12-05T09:10:00Z", "mode": "full", "pages": 409}, "message": null, "summary": {"new_pages": 3, "disappeared": 0, "changed": 2, "new_broken": 1, "fixed_broken": 0, "not_reached": 0, "not_rechecked": 0, "redirected": 0}, "coverage_gap": null, "new_pages": [{"url": "https://www.your-site.com/products/summit-1-tent", "status_code": 200, "title": "Summit 1 tent | Acme Outdoor"}], "disappeared": [], "changed": [], "new_broken": [], "fixed_broken": [], "truncated": {"new_pages": true, "disappeared": false, "changed": false, "new_broken": false, "fixed_broken": false}}

@@ -1,0 +1,4 @@
+---
+type: fixed
+---
+{"scan_uuid": "5f1c2a8e-0b7d-4c1e-9a3f-2d6e8b4c7a10", "site": "https://www.your-site.com", "mode": "full", "completed_at": "2026-12-12T09:14:03Z", "summary": {"broken": 6, "seo": 318, "ai_readiness": 92, "not_checked": 3, "reason": null}, "issues": [{"id": "seo:9001:missing_meta_description", "category": "seo", "code": "missing_meta_description", "severity": "warning", "page_url": "https://www.your-site.com/blog/how-to-pitch-a-tent-in-wind", "target_url": null, "status_code": null, "resource_type": null, "occurrences": null, "detail": null, "element": {"xpath": null, "selector": "head > meta[name=\"description\"]", "tag": "meta", "text": null}, "fix": "Add <meta name=\"description\" content=\"...\"> with a summary at most 985 pixels wide in a search result."}], "next_cursor": null, "report_url": "https://dashboard.perfbee.com/#/brokenLinks?scan=5f1c2a8e-0b7d-4c1e-9a3f-2d6e8b4c7a10"}

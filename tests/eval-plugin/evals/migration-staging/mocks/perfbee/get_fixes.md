@@ -1,0 +1,4 @@
+---
+type: fixed
+---
+{"site": "https://staging.your-site.com", "open": 1, "resolved": 0, "fixes": [{"rank": 1, "issue": "noindex", "label": "Noindex", "severity": "info", "scope": "Whole site · 398 of 398 pages", "pages": 398, "template_pages": 398, "status": "open", "why_this_rank": "Notice · 398 pages · one site-wide change", "what_is_wrong": "A robots meta tag or X-Robots-Tag header (noindex or none) keeps this page out of search results.", "why_it_matters": "It costs traffic only when the page should be found.", "how_to_fix": "If the page should be found, remove noindex from the robots meta tag and the X-Robots-Tag header. If it is hidden on purpose, leave it.", "example_url": "https://staging.your-site.com/collections/tents", "last_check": null, "fix_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=102&fix=5201", "fix_id": 5201}], "truncated": false, "fixes_url": "https://dashboard.perfbee.com/#/brokenLinks?tab=fixes&site=102", "message": null}
