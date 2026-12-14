@@ -3,10 +3,6 @@
     "perfbee": {
       "type": "http",
       "url": "https://dashboard.perfbee.com/mcp"
-    },
-    "dataforseo": {
-      "type": "http",
-      "url": "https://mcp.dataforseo.com/v3/mcp"
     }
   }
 }
