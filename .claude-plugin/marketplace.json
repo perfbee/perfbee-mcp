@@ -1,6 +1,6 @@
 {
   "name": "perfbee",
-  "description": "The PerfBee plugin for Claude Code: SEO audits, a ranked fix list with the HTML element to change, and broken link checks.",
+  "description": "The PerfBee plugin for Claude Code: SEO audits, a ranked fix list with the HTML element to change, and skills for broken links, titles and descriptions, indexing, structured data, page speed and site migrations.",
   "owner": {
     "name": "PerfBee",
     "email": "support@perfbee.com"
