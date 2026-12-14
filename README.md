@@ -168,6 +168,8 @@ before they start one.
 
 - An app you connect acts for your workspace with your role. If you are a viewer, it can only read.
 - The results of the tools you call go to the AI app and its provider, under your own agreement with them.
+- The skill `perfbee-fix-what-ranks` also sends the domain you give it, your market and single page addresses to
+  DataForSEO, through the DataForSEO server you connect yourself. The other skills use the PerfBee connector only.
 - PerfBee stores a hash of each API key and sign-in token, never the key itself. For each call it logs the time, the
   tool and whether it worked, not the conversation.
 - Disconnecting an app or revoking a key in **Settings > API keys** stops it at once.

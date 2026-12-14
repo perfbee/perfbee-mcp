@@ -22,6 +22,14 @@ claude plugin marketplace add perfbee/perfbee-mcp
 claude plugin install perfbee@perfbee
 ```
 
+## Data sent to other services
+
+Only `perfbee-fix-what-ranks` sends data to a service other than PerfBee. It asks you for the domain, then sends that
+domain, the country and language of your market, and the address of a single page when it looks up that page's keywords
+to DataForSEO, through the DataForSEO MCP server that you connect yourself. It uses them to read estimated traffic and
+rankings, and DataForSEO's own terms apply. The calls are paid from your DataForSEO balance, and the skill says what it
+will look up and waits for your yes first. The other three skills use the PerfBee connector only.
+
 ## More
 
 The full guide, with the tool list, limits and privacy notes, is in the
