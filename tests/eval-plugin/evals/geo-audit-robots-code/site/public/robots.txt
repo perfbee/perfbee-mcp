@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /cart
+Disallow: /account
+Disallow: /search
+
+# AI bots: added by the agency in March
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://www.your-site.com/sitemap.xml
