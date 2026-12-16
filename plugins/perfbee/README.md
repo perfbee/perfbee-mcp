@@ -1,7 +1,7 @@
 # PerfBee for Claude
 
 PerfBee crawls the sites in your PerfBee account and finds broken links, page SEO issues and AI readiness issues, each
-with the HTML element it sits in. This plugin connects Claude to PerfBee and adds eight skills, so you ask for the result
+with the HTML element it sits in. This plugin connects Claude to PerfBee and adds nine skills, so you ask for the result
 instead of naming tools. In a chat with no code to edit, the skills give each change and where it is made in your
 platform; in Claude Code, they make it in the code.
 
@@ -10,6 +10,8 @@ platform; in Claude Code, they make it in the code.
 - The PerfBee connector, a remote MCP server that the plugin sets up for you. You sign in with your PerfBee account
   the first time a tool runs. A free PerfBee account works, and crawls use its credits.
 - `perfbee-seo-audit`: crawls a site and reports what to fix first, by page template.
+- `perfbee-geo-audit`: reads which AI bots robots.txt lets in, by what each bot does, lists the pages AI answers
+  cannot quote and why, and checks the structured data and the Organization markup.
 - `perfbee-fix-recheck`: takes one fix to the file that renders it, then checks the live pages after you deploy.
 - `perfbee-broken-links`: lists broken links with the pages that link to them and returns a rule file of the redirects
   you approved in PerfBee.

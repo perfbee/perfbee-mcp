@@ -18,7 +18,7 @@ links, SEO and AI readiness issues, each with the HTML element it sits in and a 
 | Registry name | `com.perfbee/mcp` ([official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.perfbee/mcp)) |
 
 PerfBee runs the server for you. You add its URL to your AI app and sign in; you never run a server yourself. This
-repository holds the documentation, the client configuration and eight [agent skills](#skills), not server code. It
+repository holds the documentation, the client configuration and nine [agent skills](#skills), not server code. It
 is also a Claude Code plugin and a Gemini CLI extension.
 
 You need a PerfBee account, and a free one works:
@@ -53,7 +53,7 @@ In a chat, type `@` and choose PerfBee. In a ChatGPT workspace, an admin install
 
 ### Claude Code
 
-Install the plugin. It adds the PerfBee server and the eight [skills](#skills):
+Install the plugin. It adds the PerfBee server and the nine [skills](#skills):
 
 ```shell
 claude plugin marketplace add perfbee/perfbee-mcp
@@ -70,7 +70,7 @@ claude mcp add --transport http perfbee https://dashboard.perfbee.com/mcp
 
 ### Gemini CLI
 
-Install the extension. It adds the PerfBee server and the eight [skills](#skills), and it asks for a PerfBee API
+Install the extension. It adds the PerfBee server and the nine [skills](#skills), and it asks for a PerfBee API
 key: create one in the PerfBee dashboard under **Settings > API keys**.
 
 ```shell
@@ -113,7 +113,7 @@ the key.
 | `start_crawl` | Starts a crawl of a site: a full crawl of up to 100 pages unless the app asks for another size, at most 500. A site that is not in My Sites yet is added first. Returns at once. | Yes, per page checked |
 | `get_scan_status` | The progress or result of a crawl: pages and links checked, broken and not-checked counts, credits charged. | No |
 | `get_scan_issues` | Broken links and resources with the page and HTML element they sit in, page SEO issues and AI readiness issues, each with a short fix. | No |
-| `get_ai_readiness` | The AI Readiness report of a full crawl: which AI crawlers robots.txt lets in, and the page issues that make pages hard for AI search engines to read. | No |
+| `get_ai_readiness` | The GEO Audit report of a full crawl: which AI crawlers robots.txt lets in, how much of the text is there without JavaScript, the brand identity markup, and the page issues that keep pages out of AI answers. | No |
 | `get_fixes` | What to fix first on a site: each issue grouped by page template, so one template change fixes every page built from it, with why it ranks there and how to fix it. | No |
 | `get_fix_pages` | Where one fix goes: the pages, the HTML element to change and what each page has there today. | No |
 | `check_fix` | Reads the pages of one fix again after you change the code, to see whether it is fixed. Returns at once. | Yes, per page checked |
@@ -132,14 +132,15 @@ find each one in this code and fix it. After I deploy, run check_fix."*
 
 ## Skills
 
-Eight agent skills are in this repository. They come with the Claude Code plugin and with the Gemini CLI extension.
+Nine agent skills are in this repository. They come with the Claude Code plugin and with the Gemini CLI extension.
 Each one is a set of steps your AI assistant follows with the tools above, so you ask once
 instead of naming the tools yourself. In a chat app with no code to edit, the skills give you each change and where it
 is made in your platform; in a coding agent, they make it in the code.
 
 | Skill | Ask for | What your assistant does |
 |---|---|---|
-| `perfbee-seo-audit` | "Run an SEO audit of your-site.com" | Crawls the site and reports what to fix first, by page template, with broken links and AI Readiness. |
+| `perfbee-seo-audit` | "Run an SEO audit of your-site.com" | Crawls the site and reports what to fix first, by page template, with broken links and the GEO audit counts. |
+| `perfbee-geo-audit` | "Run a GEO audit of your-site.com" | Reads which AI search, user-visit and training bots robots.txt lets in, lists the pages that noindex, nosnippet or JavaScript-only content keep out of AI answers, checks the JSON-LD and the Organization markup, then makes each change and checks it on the live site. |
 | `perfbee-fix-recheck` | "Fix the first PerfBee issue in this code" | Takes one fix from the list to the file that renders it, then checks the live pages after you deploy. |
 | `perfbee-broken-links` | "Find the broken links on your-site.com" | Lists broken links and 404 pages with the pages that link to them, tells links to correct from pages to redirect, and returns a rule file of the redirects you approved in PerfBee. |
 | `perfbee-titles-and-descriptions` | "Fix the titles PerfBee flags on your-site.com" | Rewrites missing, duplicated, short or cut-off titles, meta descriptions and H1s from what each page offers, within the pixel widths a search result shows, in the template that renders them. |

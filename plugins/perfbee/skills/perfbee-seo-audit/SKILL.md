@@ -1,6 +1,6 @@
 ---
 name: perfbee-seo-audit
-description: Audits a website with PerfBee. Crawls the site in the cloud and reports what to fix first, grouped by page template, with broken links, on-page SEO issues and AI Readiness. Use when the user asks for an SEO audit, a site audit, a technical SEO check, a crawl of their website, or what to fix first on a site.
+description: Audits a website with PerfBee. Crawls the site in the cloud and reports what to fix first, grouped by page template, with broken links, on-page SEO issues and the GEO audit counts. Use when the user asks for an SEO audit, a site audit, a technical SEO check, a crawl of their website, or what to fix first on a site.
 ---
 
 # SEO audit with PerfBee
@@ -31,17 +31,17 @@ Two rules hold for every step:
    the site must be added first, give the user the link it returns.
 2. **Decide whether to crawl.** If the site has a completed full crawl and the user did not ask for a fresh one, read
    that crawl. Otherwise start one.
-3. **Start the crawl.** Call `start_crawl` with the site. A full crawl checks links, SEO, structured data and AI
-   Readiness on every page; it reads 100 pages unless you set `max_pages`, and 500 at most. Turn `render_js` on only
-   when the pages need JavaScript to show their content: rendered pages cost more. The call returns at once with a
-   crawl id.
+3. **Start the crawl.** Call `start_crawl` with the site. A full crawl runs the link, SEO and structured data
+   checks and the GEO audit's page checks on every page; it reads 100 pages unless you set `max_pages`, and 500 at
+   most. Turn `render_js` on only when the pages need JavaScript to show their content: rendered pages cost more.
+   The call returns at once with a crawl id.
 4. **Follow it.** Call `get_scan_status` with the crawl id. The crawl runs in the background, so tell the user it has
    started and check again after a pause instead of calling in a loop.
 5. **Read the fix list.** When the crawl is complete, call `get_fixes` for the site. Each fix is an issue grouped by
    page template, the whole site or single pages, with why it sits where it does in the list, what is wrong, why it
    matters and how to fix it. A fix with status `regressed` was fixed once and came back: say so.
-6. **Add AI Readiness.** Call `get_ai_readiness`. It says which AI crawlers robots.txt lets in and counts the page
-   issues that make pages hard for AI search engines to read.
+6. **Add the GEO audit.** Call `get_ai_readiness`. It says which AI crawlers robots.txt lets in and counts the page
+   issues that keep pages out of AI answers. The `perfbee-geo-audit` skill reads it in full.
 7. **Go deeper only where asked.** `get_fix_pages` lists the pages and the HTML element of one fix. `find_pages`
    filters the crawled URLs by status, issue code, indexability or path. `get_scan_issues` lists every issue of the
    crawl by category. `compare_crawls` shows what changed since the previous crawl of the same mode.
@@ -54,7 +54,7 @@ Lead with the work, not the totals:
 1. The first three to five fixes from `get_fixes`, in its order. For each: what is wrong, which template or how many
    pages carry it, why it matters and the change to make.
 2. Broken links and resources, with the count and the worst pages.
-3. AI Readiness: the crawlers that are let in or kept out, and the page issues.
+3. GEO audit: the AI crawlers that are let in or kept out, and the page issues.
 4. Pages the site refused. They are "not checked", never "broken", and they were not charged.
 5. The link to the full report that `get_scan_status` returns.
 
@@ -71,4 +71,5 @@ the skill that knows it best:
 - noindex, canonicals, duplicates and orphan pages: `perfbee-indexing`
 - schema markup and product data: `perfbee-structured-data`
 - slow pages and Core Web Vitals: `perfbee-page-speed`
+- AI crawlers, pages AI answers cannot quote, a GEO audit: `perfbee-geo-audit`
 - a relaunch, a new platform or a new domain: `perfbee-site-migration`

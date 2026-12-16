@@ -26,8 +26,8 @@ the redirects of pages that still answer 200 are planned in the dashboard, not h
 ## Steps
 
 1. **Find the crawl.** Call `list_sites`. If the site has no completed crawl, start one with `start_crawl`. Mode
-   `fast` checks links only and uses fewer credits; mode `full` also checks SEO and AI Readiness. Follow it with
-   `get_scan_status`.
+   `fast` checks links only and uses fewer credits; mode `full` also runs the SEO checks and the GEO audit's page
+   checks. Follow it with `get_scan_status`.
 2. **List what is broken.** Call `get_scan_issues` with category `broken`. Each broken link or resource comes with the
    page it is on, the HTML element as an XPath and a short fix. Pages the site refused are counted as not checked,
    never as broken.

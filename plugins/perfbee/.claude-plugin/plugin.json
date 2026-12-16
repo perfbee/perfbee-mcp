@@ -1,8 +1,8 @@
 {
   "name": "perfbee",
   "displayName": "PerfBee",
-  "version": "1.2.1",
-  "description": "Run an SEO audit from your AI assistant. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change and checks each fix on the live site. A free PerfBee account works; crawls use its credits.",
+  "version": "1.3.0",
+  "description": "Run an SEO audit and a GEO audit from your AI assistant. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change, shows which AI bots robots.txt lets in and which pages AI answers cannot quote, and checks each fix on the live site. A free PerfBee account works; crawls use its credits.",
   "author": {
     "name": "PerfBee",
     "email": "support@perfbee.com",
@@ -19,6 +19,8 @@
     "redirects",
     "site-crawler",
     "ai-search",
+    "geo-audit",
+    "generative-engine-optimization",
     "page-speed",
     "mcp"
   ],

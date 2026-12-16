@@ -1,6 +1,6 @@
 {
   "name": "perfbee",
-  "description": "The PerfBee plugin for Claude Code: SEO audits, a ranked fix list with the HTML element to change, and skills for broken links, titles and descriptions, indexing, structured data, page speed and site migrations.",
+  "description": "The PerfBee plugin for Claude Code: SEO audits, a ranked fix list with the HTML element to change, and skills for broken links, titles and descriptions, indexing, structured data, page speed, site migrations and GEO audits.",
   "owner": {
     "name": "PerfBee",
     "email": "support@perfbee.com"
@@ -9,7 +9,7 @@
     {
       "name": "perfbee",
       "source": "./plugins/perfbee",
-      "description": "Run an SEO audit from your AI assistant. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change and checks each fix on the live site. A free PerfBee account works; crawls use its credits."
+      "description": "Run an SEO audit and a GEO audit from your AI assistant. PerfBee crawls your site in the cloud, ranks what to fix first by page template, names the HTML element to change, shows which AI bots robots.txt lets in and which pages AI answers cannot quote, and checks each fix on the live site. A free PerfBee account works; crawls use its credits."
     }
   ]
 }
