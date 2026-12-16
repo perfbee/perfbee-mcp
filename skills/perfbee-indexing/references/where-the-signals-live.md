@@ -18,7 +18,7 @@ header; check both before you say it is gone.
 
 - **A header noindex** for PDFs and other files: `X-Robots-Tag: noindex`, set in Nginx (`add_header`), Apache
   (`Header set`), or the CDN's response header rules.
-- **Redirects** (one host, `https://`, removed pages): a 301 in Nginx (`return 301`), Apache (`Redirect 301` or
+- **Redirects** (one host, HTTPS, removed pages): a 301 in Nginx (`return 301`), Apache (`Redirect 301` or
   `RewriteRule … [R=301,L]`), the CDN's redirect rules (Cloudflare: Redirect Rules or Bulk Redirects), or the host's
   redirect file (Netlify `_redirects`, Vercel `vercel.json`).
 - **robots.txt** sits at the root of each host. A `Disallow` stops crawling, not indexing: a blocked page can still be

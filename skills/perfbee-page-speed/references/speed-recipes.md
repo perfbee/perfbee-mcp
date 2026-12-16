@@ -23,7 +23,7 @@ Audits: `server-response-time`, `document-latency-insight`, `redirects`. Crawl i
 
 - Cache the whole HTML page where it is the same for every visitor (a page cache, the CDN's cache rule for HTML).
 - Look at the database queries and the external API calls the template makes on each request.
-- Remove redirects in front of the page: link to the final URL, the `https://` and `www` form the site uses.
+- Remove redirects in front of the page: link to the final URL, the HTTPS form and the one host name the site uses.
 - Turn on text compression (Brotli or gzip) for HTML, CSS and JavaScript: `uses-text-compression`.
 
 ## Render-blocking CSS and scripts

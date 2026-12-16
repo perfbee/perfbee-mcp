@@ -55,7 +55,7 @@ publishes no number. Aim inside the range, not at its edge.
 3. **Find out why before you write.** A duplicate or a short text has a cause, and the cause decides the change:
    - A template that prints the same words on every page (`Home | Brand` on each product): put the page's own field
      in the template.
-   - Copies of one page under other addresses (`?sort=`, `?color=`, a print view, `http://`): new titles are the
+   - Copies of one page under other addresses (`?sort=`, `?color=`, a print view, the HTTP address): new titles are the
      wrong cure. Point them to one canonical URL with the `perfbee-indexing` skill.
    - The pages of a paginated list (`?page=2`, `/page/3/`) are not copies: each keeps its own canonical URL, and a
      canonical to page 1 hides the items further down. Add the page number to their title and description in the

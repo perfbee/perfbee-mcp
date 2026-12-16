@@ -53,7 +53,7 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
 | `canonical_target_not_ok` | The canonical names a redirect, a 404 or a blocked URL | Name the final URL, one that answers 200 |
 | `canonical_chain` | A names B, B names C | Point A straight at C |
 | `canonical_conflict` | Two canonicals disagree (two tags, or a tag and a `Link` header) | Keep one, and make the header name the same URL |
-| `canonical_invalid` | A canonical search engines cannot use | One absolute `https://` URL |
+| `canonical_invalid` | A canonical search engines cannot use | One absolute HTTPS URL |
 | `canonicalised` | The page names another URL as the original | Leave it if it is a copy; point it at itself if it should rank |
 | `canonical_missing` | No canonical (a notice) | `<link rel="canonical">` with the page's own clean URL |
 | `noindex_raw_only` | Noindex in the HTML, removed by a script | Google can skip the script once it reads noindex: remove the noindex from the server HTML |
@@ -63,7 +63,7 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
 | `url_parameters`, `parameters_separate_pages`, `address_parameter_new_page` | Parameters make new copies of a page | A canonical to the clean URL; tracking parameters out of internal links. Not page numbers: each page of a list keeps its own canonical |
 | `parameters_block_hides_tags`, `search_results_indexable` | robots.txt blocks pages whose noindex or canonical should be read | Choose one: let crawlers fetch the pages so the tag works, or keep the block and drop the tag |
 | `address_made_up_answers`, `address_page_past_end` | A made-up address or a page number past the end answers 200 | Answer 404 (or noindex) |
-| `address_other_spelling_answers`, `address_host_not_joined`, `http_page` | The same page opens at several addresses | 301 every other spelling, host and `http://` address to the main one |
+| `address_other_spelling_answers`, `address_host_not_joined`, `http_page` | The same page opens at several addresses | 301 every other spelling, host and HTTP address to the main one |
 | `orphan`, `nofollow_inlinks_only`, `deep_page` | Indexable, but the site barely links to it | A plain link from a category, a hub page or the menu; or drop it from the sitemap if it is gone |
 | `nofollow` | The page asks crawlers not to follow its links | Remove it unless it is on purpose |
 

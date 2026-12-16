@@ -258,8 +258,8 @@ Valid markup makes a page eligible for a rich result. It never guarantees one.
 
 ## Features Google ended
 
-Markup for these is still valid schema.org, but Google shows no rich result for it any more. Do not add it to win one; leave existing markup alone unless the user wants it gone.
+Markup for these is still valid Schema markup, but Google shows no rich result for it any more. Do not add it to win one; leave existing markup alone unless the user wants it gone.
 
-- `FAQPage` (FAQ): ended 2026-05-07. FAQ results are no longer shown in Google Search; the markup is still valid schema.org and is not judged.
+- `FAQPage` (FAQ): ended 2026-05-07. FAQ results are no longer shown in Google Search; the markup is still valid and is not judged.
 - `PracticeProblem` (Practice problem): ended 2026-01-06. Search Console and the Rich Results Test stopped supporting it in January 2026.
 - `SpecialAnnouncement` (Special announcement): ended 2025-09-09. Not judged.

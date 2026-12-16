@@ -1,6 +1,6 @@
 ---
 name: perfbee-structured-data
-description: Writes and fixes structured data (JSON-LD, schema.org markup) on any website, against the rich results Google shows today: it holds Google's current property lists and the features Google ended (FAQ results ended in 2026), which older knowledge lacks. Use when the user asks to write, add or fix schema markup, structured data or JSON-LD (Product, FAQPage, Article, Breadcrumb, Organization, LocalBusiness), about rich results or rich snippets, or about Rich Results Test errors. With PerfBee it fixes what the crawl flags: blocks missing Google's required or recommended properties, blocks that cannot be read, unknown or retired types, duplicate blocks, a different Organization on some pages, product pages without Product data, prices the page does not show, and the shop fields Google Shopping asks for (GTIN, priceValidUntil, shipping, returns). Finds the template or plugin that writes each block, writes the corrected JSON-LD from values the page already shows, and checks the live pages after the deploy.
+description: Writes and fixes structured data (JSON-LD, Schema markup) on any website, against the rich results Google shows today: it holds Google's current property lists and the features Google ended (FAQ results ended in 2026), which older knowledge lacks. Use when the user asks to write, add or fix schema markup, structured data or JSON-LD (Product, FAQPage, Article, Breadcrumb, Organization, LocalBusiness), about rich results or rich snippets, or about Rich Results Test errors. With PerfBee it fixes what the crawl flags: blocks missing Google's required or recommended properties, blocks that cannot be read, unknown or retired types, duplicate blocks, a different Organization on some pages, product pages without Product data, prices the page does not show, and the shop fields Google Shopping asks for (GTIN, priceValidUntil, shipping, returns). Finds the template or plugin that writes each block, writes the corrected JSON-LD from values the page already shows, and checks the live pages after the deploy.
 ---
 
 # Structured data with PerfBee
@@ -34,7 +34,7 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
 | `structured_data_errors` | A block misses a property Google requires for its rich result |
 | `structured_data_warnings` | A block misses a recommended property (not on the fix list) |
 | `structured_data_invalid` | A block that cannot be parsed: a stray comma, an unescaped quote, a broken Microdata `itemtype` |
-| `structured_data_unknown_type`, `structured_data_retired`, `structured_data_off_schema` | A type schema.org does not have, a retired term, a property on the wrong type |
+| `structured_data_unknown_type`, `structured_data_retired`, `structured_data_off_schema` | A type the Schema vocabulary does not have, a retired term, a property on the wrong type |
 | `structured_data_other_host` | Addresses in the markup name another host, often a staging host left in a template |
 | `structured_data_org_differs` | The Organization's name or logo differs from the rest of the site |
 | `structured_data_no_main_type` | No block for what the page is |
@@ -72,7 +72,7 @@ The site needs a completed full crawl. If it has none, run the `perfbee-seo-audi
    - **One block per kind.** When a theme and a plugin both write Product or Organization, turn one off.
    - **One Organization.** The same `name` and `logo` URL on every page, from one setting.
    - **The live host.** Absolute URLs with the production host, never a staging or local host.
-   - **Valid JSON.** Escape quotes inside text, no trailing commas, exact schema.org type names.
+   - **Valid JSON.** Escape quotes inside text, no trailing commas, exact type names from the Schema vocabulary.
 6. **Put it where it lives.** In a codebase, change the template or the component that writes the block and show the
    diff. On a platform, the markup usually comes from the theme or an SEO plugin or app: name the setting, or give
    the JSON-LD to add to the template and the markup to turn off.
